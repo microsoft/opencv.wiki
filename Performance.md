@@ -1,4 +1,4 @@
-## Performance Tests Results
+## Tests Results
 
 ### Summaries
 * calib3

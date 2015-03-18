@@ -1,6 +1,11 @@
 ## Tests Results
-branch: [test-concurrent](https://github.com/MSOpenTech/opencv/tree/test-concurrent) <br/>
-commit: [5e47f433bcbde27e916dc174f380751863bc71cc](https://github.com/MSOpenTech/opencv/commit/5e47f433bcbde27e916dc174f380751863bc71cc)
+- Branch: [test-concurrent](https://github.com/MSOpenTech/opencv/tree/test-concurrent) <br/>
+- Commit: [5e47f433bcbde27e916dc174f380751863bc71cc](https://github.com/MSOpenTech/opencv/commit/5e47f433bcbde27e916dc174f380751863bc71cc)<br/>
+- Configuration: 
+ - platform: **Windows Store**
+ - version: **8.1**
+ - architecture: **x64**
+ - build type: **Release**
 
 All links open as html pages within your browser.
 

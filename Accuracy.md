@@ -1,6 +1,6 @@
 **Based on [test branch](https://github.com/MSOpenTech/opencv/tree/test), [commit](https://github.com/MSOpenTech/opencv/commit/79e3b3f6f8d3ee254bc682d6a4211d5f5bf6f215)**
 
-[Excel version](https://raw.githubusercontent.com/wiki/MSOpenTech/opencv/TestResults.xlsx)
+[Excel version](https://raw.githubusercontent.com/wiki/MSOpenTech/opencv/test/accuracyTestResults.xlsx)
 
 |       Test suite       | Test |   WinRT (8.0, 8.1; x86, x64)   |        Win10 (x86, x64)        |              Win32             |                           Details                          |                      Issue                     |
 |:----------------------:|:----:|:------------------------------:|:------------------------------:|:------------------------------:|:----------------------------------------------------------:|:----------------------------------------------:|

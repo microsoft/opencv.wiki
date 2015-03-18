@@ -2,6 +2,8 @@
 branch: [test-concurrent](https://github.com/MSOpenTech/opencv/tree/test-concurrent) <br/>
 commit: [5e47f433bcbde27e916dc174f380751863bc71cc](https://github.com/MSOpenTech/opencv/commit/5e47f433bcbde27e916dc174f380751863bc71cc)
 
+All links are opened as html pages within your browser.
+
 ### Summaries
 * [calib3](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/5e47f433bcbde27e916dc174f380751863bc71cc/calib3-summary.html)
 * [core](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/5e47f433bcbde27e916dc174f380751863bc71cc/core-summary.html)

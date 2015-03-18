@@ -1,0 +1,1259 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+<title>Report 42 tests from calib3_nt_x64_ac0892f_20150317-184353.xml, calib3_nt_x64_e5e2a9d_20150317-190508-concurrent.xml</title>
+<style type="text/css">
+html, body {font-family: Lucida Console, Courier New, Courier;font-size: 16px;color:#3e4758;}
+.tbl{background:none repeat scroll 0 0 #FFFFFF;border-collapse:collapse;font-family:"Lucida Sans Unicode","Lucida Grande",Sans-Serif;font-size:14px;margin:20px;text-align:left;width:480px;margin-left: auto;margin-right: auto;white-space:nowrap;}
+.tbl span{display:block;white-space:nowrap;}
+.tbl thead tr:last-child th {padding-bottom:5px;}
+.tbl tbody tr:first-child td {border-top:3px solid #6678B1;}
+.tbl th{border:none;color:#003399;font-size:16px;font-weight:normal;white-space:nowrap;padding:3px 10px;}
+.tbl td{border:none;border-bottom:1px solid #CCCCCC;color:#666699;padding:6px 8px;white-space:nowrap;}
+.tbl tbody tr:hover td{color:#000099;}
+.tbl caption{font:italic 16px "Trebuchet MS",Verdana,Arial,Helvetica,sans-serif;padding:0 0 5px;text-align:right;white-space:normal;}
+.firstingroup {border-top:2px solid #6678B1;}
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"></script>
+<script type="text/javascript">
+function abs(val) { return val < 0 ? -val : val }
+$(function(){
+  //generate filter rows
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+    var head = $("thead", tbl)
+    var filters = $("<tr></tr>")
+    var hasAny = false
+    $("tr:first th", head).each(function(colIdx, col) {
+      col = $(col)
+      var cell
+      var id = "t" + tblIdx + "r" + colIdx
+      if (col.hasClass("col_name")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_name' title='Regular expression for name filtering (&quot;resize.*640x480&quot; - resize tests on VGA resolution)'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_rel")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_rel' title='Filter out lines with a x-factor of acceleration less than Nx'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_cr")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_cr' title='Filter out lines with a percentage of acceleration less than N%'></input></th>")
+        hasAny = true
+      }
+      else
+        cell = $("<th></th>")
+      cell.appendTo(filters)
+    })
+
+   if (hasAny){
+     $(tbl).wrap("<form id='form_t" + tblIdx + "' method='get' action=''></form>")
+     $("<input it='test' type='submit' value='Apply Filters' style='margin-left:10px;'></input>")
+       .appendTo($("th:last", filters.appendTo(head)))
+   }
+  })
+
+  //get filter values
+  var vars = []
+  var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&')
+  for(var i = 0; i < hashes.length; ++i)
+  {
+     hash = hashes[i].split('=')
+     vars.push(decodeURIComponent(hash[0]))
+     vars[decodeURIComponent(hash[0])] = decodeURIComponent(hash[1]);
+  }
+
+  //set filter values
+  for(var i = 0; i < vars.length; ++i)
+     $("#" + vars[i]).val(vars[vars[i]])
+
+  //apply filters
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+      filters = $("input:text", tbl)
+      var predicate = function(row) {return true;}
+      var empty = true
+      $.each($("input:text", tbl), function(i, flt) {
+         flt = $(flt)
+         var val = flt.val()
+         var pred = predicate;
+         if(val) {
+           empty = false
+           var colIdx = parseInt(flt.attr("id").slice(flt.attr("id").indexOf('r') + 1))
+           if(flt.hasClass("filter_col_name")) {
+              var re = new RegExp(val);
+              predicate = function(row) {
+                if (re.exec($(row.get(colIdx)).text()) == null)
+                  return false
+                return pred(row)
+          }
+           } else if(flt.hasClass("filter_col_rel")) {
+              var percent = parseFloat(val)
+              if (percent < 0) {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val >= 1 || val > 1+percent)
+                    return false
+                  return pred(row)
+            }
+              } else {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val < percent)
+                    return false
+                  return pred(row)
+            }
+              }
+           } else if(flt.hasClass("filter_col_cr")) {
+              var percent = parseFloat(val)
+              predicate = function(row) {
+                var val = parseFloat($(row.get(colIdx)).text())
+                if (!val || val < percent)
+                  return false
+                return pred(row)
+          }
+           }
+         }
+      });
+      if (!empty){
+         $("tbody tr", tbl).each(function (i, tbl_row) {
+            if(!predicate($("td", tbl_row)))
+               $(tbl_row).remove()
+         })
+         if($("tbody tr", tbl).length == 0) {
+           $("<tr><td colspan='"+$("thead tr:first th", tbl).length+"'>No results mathing your search criteria</td></tr>")
+             .appendTo($("tbody", tbl))
+         }
+      }
+  })
+})
+</script>
+</head>
+<body>
+<div class="tableFormatter">
+<table class="tbl">
+ <caption>calib3_nt_x64_ac0892f_20150317-184353.xml, calib3_nt_x64_e5e2a9d_20150317-190508-concurrent.xml</caption>
+ <thead>
+  <tr>
+   <th align="center" valign="top">
+    Name of Test
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>collected samples
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>outliers
+   </th>
+   <th align="center" valign="top">
+    Min
+   </th>
+   <th align="center" valign="top">
+    Median
+   </th>
+   <th align="center" valign="top">
+    Geometric mean
+   </th>
+   <th align="center" valign="top">
+    Mean
+   </th>
+   <th align="center" valign="top">
+    Standard deviation
+   </th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(27, SOLVEPNP_EPNP)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(27, SOLVEPNP_EPNP)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(27, SOLVEPNP_ITERATIVE)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(27, SOLVEPNP_ITERATIVE)
+   </td>
+   <td align="center">
+    88
+   </td>
+   <td align="center">
+    7
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(4, SOLVEPNP_EPNP)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(4, SOLVEPNP_EPNP)
+   </td>
+   <td align="center">
+    14
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(4, SOLVEPNP_ITERATIVE)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(4, SOLVEPNP_ITERATIVE)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(91, SOLVEPNP_EPNP)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(91, SOLVEPNP_EPNP)
+   </td>
+   <td align="center">
+    75
+   </td>
+   <td align="center">
+    6
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(91, SOLVEPNP_ITERATIVE)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnP::PointsNum_Algo::(91, SOLVEPNP_ITERATIVE)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.33 ms
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnPSmallPoints::PointsNum_Algo::(4, SOLVEPNP_DLS)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.39 ms
+   </td>
+   <td align="center">
+    5.44 ms
+   </td>
+   <td align="center">
+    5.49 ms
+   </td>
+   <td align="center">
+    5.49 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnPSmallPoints::PointsNum_Algo::(4, SOLVEPNP_DLS)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.36 ms
+   </td>
+   <td align="center">
+    5.51 ms
+   </td>
+   <td align="center">
+    5.52 ms
+   </td>
+   <td align="center">
+    5.53 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnPSmallPoints::PointsNum_Algo::(4, SOLVEPNP_P3P)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnPSmallPoints::PointsNum_Algo::(4, SOLVEPNP_P3P)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnPSmallPoints::PointsNum_Algo::(4, SOLVEPNP_UPNP)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    solvePnPSmallPoints::PointsNum_Algo::(4, SOLVEPNP_UPNP)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    SolvePnPRansac::PointsNum::27
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+  </tr>
+  <tr>
+   <td>
+    SolvePnPRansac::PointsNum::27
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+  </tr>
+  <tr>
+   <td>
+    SolvePnPRansac::PointsNum::4
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+  </tr>
+  <tr>
+   <td>
+    SolvePnPRansac::PointsNum::4
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+  </tr>
+  <tr>
+   <td>
+    SolvePnPRansac::PointsNum::91
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+  </tr>
+  <tr>
+   <td>
+    SolvePnPRansac::PointsNum::91
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+   <td align="center" style="color:red;">
+    disabled
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles1.png", 7x13)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    21.50 ms
+   </td>
+   <td align="center">
+    22.24 ms
+   </td>
+   <td align="center">
+    24.01 ms
+   </td>
+   <td align="center">
+    24.28 ms
+   </td>
+   <td align="center">
+    3.88 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles1.png", 7x13)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    22.16 ms
+   </td>
+   <td align="center">
+    23.82 ms
+   </td>
+   <td align="center">
+    24.54 ms
+   </td>
+   <td align="center">
+    24.63 ms
+   </td>
+   <td align="center">
+    2.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles2.png", 7x13)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    25.85 ms
+   </td>
+   <td align="center">
+    26.37 ms
+   </td>
+   <td align="center">
+    26.44 ms
+   </td>
+   <td align="center">
+    26.44 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles2.png", 7x13)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    26.97 ms
+   </td>
+   <td align="center">
+    27.61 ms
+   </td>
+   <td align="center">
+    27.53 ms
+   </td>
+   <td align="center">
+    27.54 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles3.png", 7x13)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    26.05 ms
+   </td>
+   <td align="center">
+    26.88 ms
+   </td>
+   <td align="center">
+    26.90 ms
+   </td>
+   <td align="center">
+    26.91 ms
+   </td>
+   <td align="center">
+    0.52 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles3.png", 7x13)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    27.57 ms
+   </td>
+   <td align="center">
+    27.92 ms
+   </td>
+   <td align="center">
+    27.99 ms
+   </td>
+   <td align="center">
+    27.99 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles4.png", 5x5)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.53 ms
+   </td>
+   <td align="center">
+    14.85 ms
+   </td>
+   <td align="center">
+    14.82 ms
+   </td>
+   <td align="center">
+    14.82 ms
+   </td>
+   <td align="center">
+    0.21 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles4.png", 5x5)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    15.29 ms
+   </td>
+   <td align="center">
+    15.57 ms
+   </td>
+   <td align="center">
+    15.64 ms
+   </td>
+   <td align="center">
+    15.64 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles5.png", 5x5)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.23 ms
+   </td>
+   <td align="center">
+    14.41 ms
+   </td>
+   <td align="center">
+    14.47 ms
+   </td>
+   <td align="center">
+    14.47 ms
+   </td>
+   <td align="center">
+    0.23 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles5.png", 5x5)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.74 ms
+   </td>
+   <td align="center">
+    15.16 ms
+   </td>
+   <td align="center">
+    15.29 ms
+   </td>
+   <td align="center">
+    15.30 ms
+   </td>
+   <td align="center">
+    0.33 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles6.png", 5x5)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.72 ms
+   </td>
+   <td align="center">
+    15.46 ms
+   </td>
+   <td align="center">
+    15.39 ms
+   </td>
+   <td align="center">
+    15.40 ms
+   </td>
+   <td align="center">
+    0.36 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles6.png", 5x5)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    15.95 ms
+   </td>
+   <td align="center">
+    16.11 ms
+   </td>
+   <td align="center">
+    16.15 ms
+   </td>
+   <td align="center">
+    16.15 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles7.png", 3x9)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.16 ms
+   </td>
+   <td align="center">
+    17.40 ms
+   </td>
+   <td align="center">
+    17.43 ms
+   </td>
+   <td align="center">
+    17.43 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles7.png", 3x9)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.62 ms
+   </td>
+   <td align="center">
+    18.11 ms
+   </td>
+   <td align="center">
+    18.13 ms
+   </td>
+   <td align="center">
+    18.13 ms
+   </td>
+   <td align="center">
+    0.38 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles8.png", 3x9)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    15.68 ms
+   </td>
+   <td align="center">
+    15.89 ms
+   </td>
+   <td align="center">
+    15.98 ms
+   </td>
+   <td align="center">
+    15.98 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles8.png", 3x9)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    16.21 ms
+   </td>
+   <td align="center">
+    16.69 ms
+   </td>
+   <td align="center">
+    16.71 ms
+   </td>
+   <td align="center">
+    16.71 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles9.png", 3x9)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.37 ms
+   </td>
+   <td align="center">
+    14.73 ms
+   </td>
+   <td align="center">
+    14.70 ms
+   </td>
+   <td align="center">
+    14.70 ms
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    asymm_circles_grid::String_Size::("cv/cameracalibration/asymmetric_circles/acircles9.png", 3x9)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.95 ms
+   </td>
+   <td align="center">
+    15.17 ms
+   </td>
+   <td align="center">
+    15.26 ms
+   </td>
+   <td align="center">
+    15.26 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+  </tr>
+ </tbody>
+</table>
+</div>
+</body>
+</html>

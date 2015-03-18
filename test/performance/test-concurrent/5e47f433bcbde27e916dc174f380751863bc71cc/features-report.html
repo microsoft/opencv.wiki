@@ -1,0 +1,1831 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+<title>Report 64 tests from features2_nt_x64_ac0892f_20150317-184818.xml, features2_nt_x64_e5e2a9d_20150317-190852-concurrent.xml</title>
+<style type="text/css">
+html, body {font-family: Lucida Console, Courier New, Courier;font-size: 16px;color:#3e4758;}
+.tbl{background:none repeat scroll 0 0 #FFFFFF;border-collapse:collapse;font-family:"Lucida Sans Unicode","Lucida Grande",Sans-Serif;font-size:14px;margin:20px;text-align:left;width:480px;margin-left: auto;margin-right: auto;white-space:nowrap;}
+.tbl span{display:block;white-space:nowrap;}
+.tbl thead tr:last-child th {padding-bottom:5px;}
+.tbl tbody tr:first-child td {border-top:3px solid #6678B1;}
+.tbl th{border:none;color:#003399;font-size:16px;font-weight:normal;white-space:nowrap;padding:3px 10px;}
+.tbl td{border:none;border-bottom:1px solid #CCCCCC;color:#666699;padding:6px 8px;white-space:nowrap;}
+.tbl tbody tr:hover td{color:#000099;}
+.tbl caption{font:italic 16px "Trebuchet MS",Verdana,Arial,Helvetica,sans-serif;padding:0 0 5px;text-align:right;white-space:normal;}
+.firstingroup {border-top:2px solid #6678B1;}
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"></script>
+<script type="text/javascript">
+function abs(val) { return val < 0 ? -val : val }
+$(function(){
+  //generate filter rows
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+    var head = $("thead", tbl)
+    var filters = $("<tr></tr>")
+    var hasAny = false
+    $("tr:first th", head).each(function(colIdx, col) {
+      col = $(col)
+      var cell
+      var id = "t" + tblIdx + "r" + colIdx
+      if (col.hasClass("col_name")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_name' title='Regular expression for name filtering (&quot;resize.*640x480&quot; - resize tests on VGA resolution)'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_rel")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_rel' title='Filter out lines with a x-factor of acceleration less than Nx'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_cr")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_cr' title='Filter out lines with a percentage of acceleration less than N%'></input></th>")
+        hasAny = true
+      }
+      else
+        cell = $("<th></th>")
+      cell.appendTo(filters)
+    })
+
+   if (hasAny){
+     $(tbl).wrap("<form id='form_t" + tblIdx + "' method='get' action=''></form>")
+     $("<input it='test' type='submit' value='Apply Filters' style='margin-left:10px;'></input>")
+       .appendTo($("th:last", filters.appendTo(head)))
+   }
+  })
+
+  //get filter values
+  var vars = []
+  var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&')
+  for(var i = 0; i < hashes.length; ++i)
+  {
+     hash = hashes[i].split('=')
+     vars.push(decodeURIComponent(hash[0]))
+     vars[decodeURIComponent(hash[0])] = decodeURIComponent(hash[1]);
+  }
+
+  //set filter values
+  for(var i = 0; i < vars.length; ++i)
+     $("#" + vars[i]).val(vars[vars[i]])
+
+  //apply filters
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+      filters = $("input:text", tbl)
+      var predicate = function(row) {return true;}
+      var empty = true
+      $.each($("input:text", tbl), function(i, flt) {
+         flt = $(flt)
+         var val = flt.val()
+         var pred = predicate;
+         if(val) {
+           empty = false
+           var colIdx = parseInt(flt.attr("id").slice(flt.attr("id").indexOf('r') + 1))
+           if(flt.hasClass("filter_col_name")) {
+              var re = new RegExp(val);
+              predicate = function(row) {
+                if (re.exec($(row.get(colIdx)).text()) == null)
+                  return false
+                return pred(row)
+          }
+           } else if(flt.hasClass("filter_col_rel")) {
+              var percent = parseFloat(val)
+              if (percent < 0) {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val >= 1 || val > 1+percent)
+                    return false
+                  return pred(row)
+            }
+              } else {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val < percent)
+                    return false
+                  return pred(row)
+            }
+              }
+           } else if(flt.hasClass("filter_col_cr")) {
+              var percent = parseFloat(val)
+              predicate = function(row) {
+                var val = parseFloat($(row.get(colIdx)).text())
+                if (!val || val < percent)
+                  return false
+                return pred(row)
+          }
+           }
+         }
+      });
+      if (!empty){
+         $("tbody tr", tbl).each(function (i, tbl_row) {
+            if(!predicate($("td", tbl_row)))
+               $(tbl_row).remove()
+         })
+         if($("tbody tr", tbl).length == 0) {
+           $("<tr><td colspan='"+$("thead tr:first th", tbl).length+"'>No results mathing your search criteria</td></tr>")
+             .appendTo($("tbody", tbl))
+         }
+      }
+  })
+})
+</script>
+</head>
+<body>
+<div class="tableFormatter">
+<table class="tbl">
+ <caption>features2_nt_x64_ac0892f_20150317-184818.xml, features2_nt_x64_e5e2a9d_20150317-190852-concurrent.xml</caption>
+ <thead>
+  <tr>
+   <th align="center" valign="top">
+    Name of Test
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>collected samples
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>outliers
+   </th>
+   <th align="center" valign="top">
+    Min
+   </th>
+   <th align="center" valign="top">
+    Median
+   </th>
+   <th align="center" valign="top">
+    Geometric mean
+   </th>
+   <th align="center" valign="top">
+    Mean
+   </th>
+   <th align="center" valign="top">
+    Standard deviation
+   </th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L1, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    34.65 ms
+   </td>
+   <td align="center">
+    34.81 ms
+   </td>
+   <td align="center">
+    34.92 ms
+   </td>
+   <td align="center">
+    34.92 ms
+   </td>
+   <td align="center">
+    0.33 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L1, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    8.91 ms
+   </td>
+   <td align="center">
+    9.11 ms
+   </td>
+   <td align="center">
+    9.43 ms
+   </td>
+   <td align="center">
+    9.46 ms
+   </td>
+   <td align="center">
+    0.84 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    33.45 ms
+   </td>
+   <td align="center">
+    33.69 ms
+   </td>
+   <td align="center">
+    33.71 ms
+   </td>
+   <td align="center">
+    33.71 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L1, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    8.68 ms
+   </td>
+   <td align="center">
+    8.83 ms
+   </td>
+   <td align="center">
+    8.90 ms
+   </td>
+   <td align="center">
+    8.90 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L2SQR, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    34.97 ms
+   </td>
+   <td align="center">
+    35.41 ms
+   </td>
+   <td align="center">
+    35.53 ms
+   </td>
+   <td align="center">
+    35.54 ms
+   </td>
+   <td align="center">
+    0.58 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L2SQR, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    8.83 ms
+   </td>
+   <td align="center">
+    9.01 ms
+   </td>
+   <td align="center">
+    9.14 ms
+   </td>
+   <td align="center">
+    9.15 ms
+   </td>
+   <td align="center">
+    0.43 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L2SQR, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    33.76 ms
+   </td>
+   <td align="center">
+    33.92 ms
+   </td>
+   <td align="center">
+    34.05 ms
+   </td>
+   <td align="center">
+    34.06 ms
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_32F::Norm_CrossCheck::(NORM_L2SQR, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    8.63 ms
+   </td>
+   <td align="center">
+    8.73 ms
+   </td>
+   <td align="center">
+    8.79 ms
+   </td>
+   <td align="center">
+    8.79 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    96.83 ms
+   </td>
+   <td align="center">
+    97.16 ms
+   </td>
+   <td align="center">
+    97.20 ms
+   </td>
+   <td align="center">
+    97.20 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    24.71 ms
+   </td>
+   <td align="center">
+    25.19 ms
+   </td>
+   <td align="center">
+    25.75 ms
+   </td>
+   <td align="center">
+    25.78 ms
+   </td>
+   <td align="center">
+    1.38 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    97.36 ms
+   </td>
+   <td align="center">
+    97.80 ms
+   </td>
+   <td align="center">
+    97.77 ms
+   </td>
+   <td align="center">
+    97.77 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    24.80 ms
+   </td>
+   <td align="center">
+    25.12 ms
+   </td>
+   <td align="center">
+    25.67 ms
+   </td>
+   <td align="center">
+    25.70 ms
+   </td>
+   <td align="center">
+    1.26 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING2, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    96.91 ms
+   </td>
+   <td align="center">
+    97.44 ms
+   </td>
+   <td align="center">
+    97.41 ms
+   </td>
+   <td align="center">
+    97.41 ms
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING2, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    24.71 ms
+   </td>
+   <td align="center">
+    25.20 ms
+   </td>
+   <td align="center">
+    25.85 ms
+   </td>
+   <td align="center">
+    25.89 ms
+   </td>
+   <td align="center">
+    1.54 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING2, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    97.97 ms
+   </td>
+   <td align="center">
+    98.44 ms
+   </td>
+   <td align="center">
+    98.54 ms
+   </td>
+   <td align="center">
+    98.54 ms
+   </td>
+   <td align="center">
+    0.47 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_Dest_32S::Norm_CrossCheck::(NORM_HAMMING2, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    24.88 ms
+   </td>
+   <td align="center">
+    24.96 ms
+   </td>
+   <td align="center">
+    25.14 ms
+   </td>
+   <td align="center">
+    25.14 ms
+   </td>
+   <td align="center">
+    0.38 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32FC1, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    227.15 ms
+   </td>
+   <td align="center">
+    228.55 ms
+   </td>
+   <td align="center">
+    228.45 ms
+   </td>
+   <td align="center">
+    228.45 ms
+   </td>
+   <td align="center">
+    0.63 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32FC1, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    57.97 ms
+   </td>
+   <td align="center">
+    59.53 ms
+   </td>
+   <td align="center">
+    60.87 ms
+   </td>
+   <td align="center">
+    60.94 ms
+   </td>
+   <td align="center">
+    3.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32FC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    226.92 ms
+   </td>
+   <td align="center">
+    227.88 ms
+   </td>
+   <td align="center">
+    227.91 ms
+   </td>
+   <td align="center">
+    227.91 ms
+   </td>
+   <td align="center">
+    0.53 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32FC1, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    57.86 ms
+   </td>
+   <td align="center">
+    59.12 ms
+   </td>
+   <td align="center">
+    60.61 ms
+   </td>
+   <td align="center">
+    60.67 ms
+   </td>
+   <td align="center">
+    2.78 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32SC1, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    11.69 ms
+   </td>
+   <td align="center">
+    11.77 ms
+   </td>
+   <td align="center">
+    11.90 ms
+   </td>
+   <td align="center">
+    11.90 ms
+   </td>
+   <td align="center">
+    0.23 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32SC1, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.65 ms
+   </td>
+   <td align="center">
+    2.67 ms
+   </td>
+   <td align="center">
+    2.67 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32SC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    12.11 ms
+   </td>
+   <td align="center">
+    12.18 ms
+   </td>
+   <td align="center">
+    12.18 ms
+   </td>
+   <td align="center">
+    12.18 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L1, 32SC1, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    2.68 ms
+   </td>
+   <td align="center">
+    2.69 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32FC1, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    126.60 ms
+   </td>
+   <td align="center">
+    127.11 ms
+   </td>
+   <td align="center">
+    127.06 ms
+   </td>
+   <td align="center">
+    127.06 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32FC1, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    32.28 ms
+   </td>
+   <td align="center">
+    33.17 ms
+   </td>
+   <td align="center">
+    34.67 ms
+   </td>
+   <td align="center">
+    34.80 ms
+   </td>
+   <td align="center">
+    3.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32FC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    126.70 ms
+   </td>
+   <td align="center">
+    127.35 ms
+   </td>
+   <td align="center">
+    127.37 ms
+   </td>
+   <td align="center">
+    127.37 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32FC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    32.39 ms
+   </td>
+   <td align="center">
+    32.57 ms
+   </td>
+   <td align="center">
+    32.78 ms
+   </td>
+   <td align="center">
+    32.78 ms
+   </td>
+   <td align="center">
+    0.62 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32SC1, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    100.31 ms
+   </td>
+   <td align="center">
+    100.55 ms
+   </td>
+   <td align="center">
+    100.71 ms
+   </td>
+   <td align="center">
+    100.71 ms
+   </td>
+   <td align="center">
+    0.39 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32SC1, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    25.53 ms
+   </td>
+   <td align="center">
+    26.13 ms
+   </td>
+   <td align="center">
+    26.71 ms
+   </td>
+   <td align="center">
+    26.75 ms
+   </td>
+   <td align="center">
+    1.55 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32SC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    100.39 ms
+   </td>
+   <td align="center">
+    100.64 ms
+   </td>
+   <td align="center">
+    100.70 ms
+   </td>
+   <td align="center">
+    100.70 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_8U::Norm_Destination_CrossCheck::(NORM_L2SQR, 32SC1, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    25.57 ms
+   </td>
+   <td align="center">
+    26.13 ms
+   </td>
+   <td align="center">
+    27.54 ms
+   </td>
+   <td align="center">
+    27.67 ms
+   </td>
+   <td align="center">
+    2.81 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(32FC1, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    35.98 ms
+   </td>
+   <td align="center">
+    36.28 ms
+   </td>
+   <td align="center">
+    36.38 ms
+   </td>
+   <td align="center">
+    36.38 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(32FC1, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    9.32 ms
+   </td>
+   <td align="center">
+    9.47 ms
+   </td>
+   <td align="center">
+    9.80 ms
+   </td>
+   <td align="center">
+    9.84 ms
+   </td>
+   <td align="center">
+    0.88 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(32FC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    35.07 ms
+   </td>
+   <td align="center">
+    35.14 ms
+   </td>
+   <td align="center">
+    35.20 ms
+   </td>
+   <td align="center">
+    35.20 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(32FC1, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    8.99 ms
+   </td>
+   <td align="center">
+    9.12 ms
+   </td>
+   <td align="center">
+    9.24 ms
+   </td>
+   <td align="center">
+    9.25 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(8UC1, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    128.99 ms
+   </td>
+   <td align="center">
+    129.71 ms
+   </td>
+   <td align="center">
+    129.78 ms
+   </td>
+   <td align="center">
+    129.78 ms
+   </td>
+   <td align="center">
+    0.57 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(8UC1, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    32.73 ms
+   </td>
+   <td align="center">
+    33.46 ms
+   </td>
+   <td align="center">
+    34.35 ms
+   </td>
+   <td align="center">
+    34.41 ms
+   </td>
+   <td align="center">
+    2.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(8UC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    128.39 ms
+   </td>
+   <td align="center">
+    129.31 ms
+   </td>
+   <td align="center">
+    129.60 ms
+   </td>
+   <td align="center">
+    129.61 ms
+   </td>
+   <td align="center">
+    1.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    batchDistance_L2::Source_CrossCheck::(8UC1, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    32.82 ms
+   </td>
+   <td align="center">
+    33.21 ms
+   </td>
+   <td align="center">
+    33.33 ms
+   </td>
+   <td align="center">
+    33.33 ms
+   </td>
+   <td align="center">
+    0.67 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png", TYPE_5_8)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.55 ms
+   </td>
+   <td align="center">
+    1.59 ms
+   </td>
+   <td align="center">
+    1.60 ms
+   </td>
+   <td align="center">
+    1.60 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png", TYPE_5_8)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.54 ms
+   </td>
+   <td align="center">
+    1.57 ms
+   </td>
+   <td align="center">
+    1.57 ms
+   </td>
+   <td align="center">
+    1.57 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png", TYPE_7_12)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.15 ms
+   </td>
+   <td align="center">
+    5.29 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png", TYPE_7_12)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.18 ms
+   </td>
+   <td align="center">
+    5.26 ms
+   </td>
+   <td align="center">
+    5.27 ms
+   </td>
+   <td align="center">
+    5.27 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png", TYPE_9_16)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.75 ms
+   </td>
+   <td align="center">
+    1.80 ms
+   </td>
+   <td align="center">
+    1.81 ms
+   </td>
+   <td align="center">
+    1.81 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png", TYPE_9_16)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.74 ms
+   </td>
+   <td align="center">
+    1.77 ms
+   </td>
+   <td align="center">
+    1.77 ms
+   </td>
+   <td align="center">
+    1.77 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("stitching/a3.png", TYPE_5_8)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.89 ms
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    0.96 ms
+   </td>
+   <td align="center">
+    0.96 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("stitching/a3.png", TYPE_5_8)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.91 ms
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    0.94 ms
+   </td>
+   <td align="center">
+    0.94 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("stitching/a3.png", TYPE_7_12)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    3.01 ms
+   </td>
+   <td align="center">
+    3.08 ms
+   </td>
+   <td align="center">
+    3.11 ms
+   </td>
+   <td align="center">
+    3.11 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("stitching/a3.png", TYPE_7_12)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    2.95 ms
+   </td>
+   <td align="center">
+    3.01 ms
+   </td>
+   <td align="center">
+    3.02 ms
+   </td>
+   <td align="center">
+    3.02 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("stitching/a3.png", TYPE_9_16)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.35 ms
+   </td>
+   <td align="center">
+    1.37 ms
+   </td>
+   <td align="center">
+    1.38 ms
+   </td>
+   <td align="center">
+    1.38 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::fast::("stitching/a3.png", TYPE_9_16)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.29 ms
+   </td>
+   <td align="center">
+    1.32 ms
+   </td>
+   <td align="center">
+    1.33 ms
+   </td>
+   <td align="center">
+    1.33 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::orb::"cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png"
+   </td>
+   <td align="center">
+    50
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    3.94 ms
+   </td>
+   <td align="center">
+    4.01 ms
+   </td>
+   <td align="center">
+    4.07 ms
+   </td>
+   <td align="center">
+    4.07 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::orb::"cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png"
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    3.88 ms
+   </td>
+   <td align="center">
+    3.96 ms
+   </td>
+   <td align="center">
+    3.97 ms
+   </td>
+   <td align="center">
+    3.97 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::orb::"stitching/a3.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    3.07 ms
+   </td>
+   <td align="center">
+    3.17 ms
+   </td>
+   <td align="center">
+    3.16 ms
+   </td>
+   <td align="center">
+    3.16 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    detect::orb::"stitching/a3.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    3.07 ms
+   </td>
+   <td align="center">
+    3.11 ms
+   </td>
+   <td align="center">
+    3.11 ms
+   </td>
+   <td align="center">
+    3.11 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    extract::orb::"cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png"
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    4.32 ms
+   </td>
+   <td align="center">
+    4.47 ms
+   </td>
+   <td align="center">
+    4.46 ms
+   </td>
+   <td align="center">
+    4.46 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    extract::orb::"cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png"
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    4.36 ms
+   </td>
+   <td align="center">
+    4.43 ms
+   </td>
+   <td align="center">
+    4.44 ms
+   </td>
+   <td align="center">
+    4.44 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    extract::orb::"stitching/a3.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.13 ms
+   </td>
+   <td align="center">
+    4.22 ms
+   </td>
+   <td align="center">
+    4.23 ms
+   </td>
+   <td align="center">
+    4.23 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    extract::orb::"stitching/a3.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.20 ms
+   </td>
+   <td align="center">
+    4.24 ms
+   </td>
+   <td align="center">
+    4.24 ms
+   </td>
+   <td align="center">
+    4.24 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    full::orb::"cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.75 ms
+   </td>
+   <td align="center">
+    7.91 ms
+   </td>
+   <td align="center">
+    7.92 ms
+   </td>
+   <td align="center">
+    7.92 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    full::orb::"cv/detectors_descriptors_evaluation/images_datasets/leuven/img1.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.84 ms
+   </td>
+   <td align="center">
+    7.95 ms
+   </td>
+   <td align="center">
+    7.98 ms
+   </td>
+   <td align="center">
+    7.98 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    full::orb::"stitching/a3.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.89 ms
+   </td>
+   <td align="center">
+    6.98 ms
+   </td>
+   <td align="center">
+    7.05 ms
+   </td>
+   <td align="center">
+    7.05 ms
+   </td>
+   <td align="center">
+    0.19 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    full::orb::"stitching/a3.png"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.92 ms
+   </td>
+   <td align="center">
+    7.01 ms
+   </td>
+   <td align="center">
+    7.03 ms
+   </td>
+   <td align="center">
+    7.03 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+ </tbody>
+</table>
+</div>
+</body>
+</html>

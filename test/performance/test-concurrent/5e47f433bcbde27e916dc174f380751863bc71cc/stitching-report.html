@@ -1,0 +1,635 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+<title>Report 18 tests from stitching_nt_x64_ac0892f_20150317-185543.xml, stitching_nt_x64_e5e2a9d_20150317-192107-concurrent.xml</title>
+<style type="text/css">
+html, body {font-family: Lucida Console, Courier New, Courier;font-size: 16px;color:#3e4758;}
+.tbl{background:none repeat scroll 0 0 #FFFFFF;border-collapse:collapse;font-family:"Lucida Sans Unicode","Lucida Grande",Sans-Serif;font-size:14px;margin:20px;text-align:left;width:480px;margin-left: auto;margin-right: auto;white-space:nowrap;}
+.tbl span{display:block;white-space:nowrap;}
+.tbl thead tr:last-child th {padding-bottom:5px;}
+.tbl tbody tr:first-child td {border-top:3px solid #6678B1;}
+.tbl th{border:none;color:#003399;font-size:16px;font-weight:normal;white-space:nowrap;padding:3px 10px;}
+.tbl td{border:none;border-bottom:1px solid #CCCCCC;color:#666699;padding:6px 8px;white-space:nowrap;}
+.tbl tbody tr:hover td{color:#000099;}
+.tbl caption{font:italic 16px "Trebuchet MS",Verdana,Arial,Helvetica,sans-serif;padding:0 0 5px;text-align:right;white-space:normal;}
+.firstingroup {border-top:2px solid #6678B1;}
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"></script>
+<script type="text/javascript">
+function abs(val) { return val < 0 ? -val : val }
+$(function(){
+  //generate filter rows
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+    var head = $("thead", tbl)
+    var filters = $("<tr></tr>")
+    var hasAny = false
+    $("tr:first th", head).each(function(colIdx, col) {
+      col = $(col)
+      var cell
+      var id = "t" + tblIdx + "r" + colIdx
+      if (col.hasClass("col_name")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_name' title='Regular expression for name filtering (&quot;resize.*640x480&quot; - resize tests on VGA resolution)'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_rel")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_rel' title='Filter out lines with a x-factor of acceleration less than Nx'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_cr")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_cr' title='Filter out lines with a percentage of acceleration less than N%'></input></th>")
+        hasAny = true
+      }
+      else
+        cell = $("<th></th>")
+      cell.appendTo(filters)
+    })
+
+   if (hasAny){
+     $(tbl).wrap("<form id='form_t" + tblIdx + "' method='get' action=''></form>")
+     $("<input it='test' type='submit' value='Apply Filters' style='margin-left:10px;'></input>")
+       .appendTo($("th:last", filters.appendTo(head)))
+   }
+  })
+
+  //get filter values
+  var vars = []
+  var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&')
+  for(var i = 0; i < hashes.length; ++i)
+  {
+     hash = hashes[i].split('=')
+     vars.push(decodeURIComponent(hash[0]))
+     vars[decodeURIComponent(hash[0])] = decodeURIComponent(hash[1]);
+  }
+
+  //set filter values
+  for(var i = 0; i < vars.length; ++i)
+     $("#" + vars[i]).val(vars[vars[i]])
+
+  //apply filters
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+      filters = $("input:text", tbl)
+      var predicate = function(row) {return true;}
+      var empty = true
+      $.each($("input:text", tbl), function(i, flt) {
+         flt = $(flt)
+         var val = flt.val()
+         var pred = predicate;
+         if(val) {
+           empty = false
+           var colIdx = parseInt(flt.attr("id").slice(flt.attr("id").indexOf('r') + 1))
+           if(flt.hasClass("filter_col_name")) {
+              var re = new RegExp(val);
+              predicate = function(row) {
+                if (re.exec($(row.get(colIdx)).text()) == null)
+                  return false
+                return pred(row)
+          }
+           } else if(flt.hasClass("filter_col_rel")) {
+              var percent = parseFloat(val)
+              if (percent < 0) {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val >= 1 || val > 1+percent)
+                    return false
+                  return pred(row)
+            }
+              } else {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val < percent)
+                    return false
+                  return pred(row)
+            }
+              }
+           } else if(flt.hasClass("filter_col_cr")) {
+              var percent = parseFloat(val)
+              predicate = function(row) {
+                var val = parseFloat($(row.get(colIdx)).text())
+                if (!val || val < percent)
+                  return false
+                return pred(row)
+          }
+           }
+         }
+      });
+      if (!empty){
+         $("tbody tr", tbl).each(function (i, tbl_row) {
+            if(!predicate($("td", tbl_row)))
+               $(tbl_row).remove()
+         })
+         if($("tbody tr", tbl).length == 0) {
+           $("<tr><td colspan='"+$("thead tr:first th", tbl).length+"'>No results mathing your search criteria</td></tr>")
+             .appendTo($("tbody", tbl))
+         }
+      }
+  })
+})
+</script>
+</head>
+<body>
+<div class="tableFormatter">
+<table class="tbl">
+ <caption>stitching_nt_x64_ac0892f_20150317-185543.xml, stitching_nt_x64_e5e2a9d_20150317-192107-concurrent.xml</caption>
+ <thead>
+  <tr>
+   <th align="center" valign="top">
+    Name of Test
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>collected samples
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>outliers
+   </th>
+   <th align="center" valign="top">
+    Min
+   </th>
+   <th align="center" valign="top">
+    Median
+   </th>
+   <th align="center" valign="top">
+    Geometric mean
+   </th>
+   <th align="center" valign="top">
+    Mean
+   </th>
+   <th align="center" valign="top">
+    Standard deviation
+   </th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td>
+    a123::OCL_stitch::"orb"
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    910.79 ms
+   </td>
+   <td align="center">
+    1004.12 ms
+   </td>
+   <td align="center">
+    1006.53 ms
+   </td>
+   <td align="center">
+    1008.13 ms
+   </td>
+   <td align="center">
+    58.46 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    a123::OCL_stitch::"orb"
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    757.30 ms
+   </td>
+   <td align="center">
+    817.29 ms
+   </td>
+   <td align="center">
+    813.34 ms
+   </td>
+   <td align="center">
+    814.14 ms
+   </td>
+   <td align="center">
+    37.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    b12::OCL_stitch::"orb"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    332.72 ms
+   </td>
+   <td align="center">
+    338.48 ms
+   </td>
+   <td align="center">
+    339.16 ms
+   </td>
+   <td align="center">
+    339.22 ms
+   </td>
+   <td align="center">
+    6.49 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    b12::OCL_stitch::"orb"
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    106.35 ms
+   </td>
+   <td align="center">
+    334.76 ms
+   </td>
+   <td align="center">
+    317.10 ms
+   </td>
+   <td align="center">
+    324.88 ms
+   </td>
+   <td align="center">
+    53.37 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    boat::OCL_stitch::"orb"
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5947.38 ms
+   </td>
+   <td align="center">
+    11139.64 ms
+   </td>
+   <td align="center">
+    10850.44 ms
+   </td>
+   <td align="center">
+    10943.76 ms
+   </td>
+   <td align="center">
+    1231.97 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    boat::OCL_stitch::"orb"
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    4991.01 ms
+   </td>
+   <td align="center">
+    10225.96 ms
+   </td>
+   <td align="center">
+    9584.70 ms
+   </td>
+   <td align="center">
+    9782.68 ms
+   </td>
+   <td align="center">
+    1692.97 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2NearestVectorFeatures::matchVector::("orb", 2)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    77.88 ms
+   </td>
+   <td align="center">
+    78.82 ms
+   </td>
+   <td align="center">
+    79.33 ms
+   </td>
+   <td align="center">
+    79.33 ms
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2NearestVectorFeatures::matchVector::("orb", 2)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    81.68 ms
+   </td>
+   <td align="center">
+    85.10 ms
+   </td>
+   <td align="center">
+    84.73 ms
+   </td>
+   <td align="center">
+    84.75 ms
+   </td>
+   <td align="center">
+    1.79 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2NearestVectorFeatures::matchVector::("orb", 4)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    483.71 ms
+   </td>
+   <td align="center">
+    487.78 ms
+   </td>
+   <td align="center">
+    487.50 ms
+   </td>
+   <td align="center">
+    487.50 ms
+   </td>
+   <td align="center">
+    2.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2NearestVectorFeatures::matchVector::("orb", 4)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    210.45 ms
+   </td>
+   <td align="center">
+    230.33 ms
+   </td>
+   <td align="center">
+    229.67 ms
+   </td>
+   <td align="center">
+    229.85 ms
+   </td>
+   <td align="center">
+    9.34 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2NearestVectorFeatures::matchVector::("orb", 8)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2289.72 ms
+   </td>
+   <td align="center">
+    2306.24 ms
+   </td>
+   <td align="center">
+    2313.49 ms
+   </td>
+   <td align="center">
+    2313.57 ms
+   </td>
+   <td align="center">
+    21.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2NearestVectorFeatures::matchVector::("orb", 8)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    909.88 ms
+   </td>
+   <td align="center">
+    995.34 ms
+   </td>
+   <td align="center">
+    1014.30 ms
+   </td>
+   <td align="center">
+    1016.69 ms
+   </td>
+   <td align="center">
+    72.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2Nearest::match::"orb"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    77.75 ms
+   </td>
+   <td align="center">
+    78.65 ms
+   </td>
+   <td align="center">
+    79.15 ms
+   </td>
+   <td align="center">
+    79.16 ms
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    bestOf2Nearest::match::"orb"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    83.03 ms
+   </td>
+   <td align="center">
+    84.03 ms
+   </td>
+   <td align="center">
+    84.38 ms
+   </td>
+   <td align="center">
+    84.39 ms
+   </td>
+   <td align="center">
+    1.72 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    a123::stitch::"orb"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    846.27 ms
+   </td>
+   <td align="center">
+    883.77 ms
+   </td>
+   <td align="center">
+    887.66 ms
+   </td>
+   <td align="center">
+    888.00 ms
+   </td>
+   <td align="center">
+    25.98 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    a123::stitch::"orb"
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    751.44 ms
+   </td>
+   <td align="center">
+    808.24 ms
+   </td>
+   <td align="center">
+    808.96 ms
+   </td>
+   <td align="center">
+    809.86 ms
+   </td>
+   <td align="center">
+    39.48 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    b12::stitch::"orb"
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    109.60 ms
+   </td>
+   <td align="center">
+    337.41 ms
+   </td>
+   <td align="center">
+    319.61 ms
+   </td>
+   <td align="center">
+    327.19 ms
+   </td>
+   <td align="center">
+    53.30 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    b12::stitch::"orb"
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    329.02 ms
+   </td>
+   <td align="center">
+    339.15 ms
+   </td>
+   <td align="center">
+    337.51 ms
+   </td>
+   <td align="center">
+    337.55 ms
+   </td>
+   <td align="center">
+    5.41 ms
+   </td>
+  </tr>
+ </tbody>
+</table>
+</div>
+</body>
+</html>

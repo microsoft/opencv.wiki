@@ -1,0 +1,8747 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+<title>Report 330 tests from video_nt_x64_ac0892f_20150317-190033.xml, video_nt_x64_e5e2a9d_20150317-192719-concurrent.xml</title>
+<style type="text/css">
+html, body {font-family: Lucida Console, Courier New, Courier;font-size: 16px;color:#3e4758;}
+.tbl{background:none repeat scroll 0 0 #FFFFFF;border-collapse:collapse;font-family:"Lucida Sans Unicode","Lucida Grande",Sans-Serif;font-size:14px;margin:20px;text-align:left;width:480px;margin-left: auto;margin-right: auto;white-space:nowrap;}
+.tbl span{display:block;white-space:nowrap;}
+.tbl thead tr:last-child th {padding-bottom:5px;}
+.tbl tbody tr:first-child td {border-top:3px solid #6678B1;}
+.tbl th{border:none;color:#003399;font-size:16px;font-weight:normal;white-space:nowrap;padding:3px 10px;}
+.tbl td{border:none;border-bottom:1px solid #CCCCCC;color:#666699;padding:6px 8px;white-space:nowrap;}
+.tbl tbody tr:hover td{color:#000099;}
+.tbl caption{font:italic 16px "Trebuchet MS",Verdana,Arial,Helvetica,sans-serif;padding:0 0 5px;text-align:right;white-space:normal;}
+.firstingroup {border-top:2px solid #6678B1;}
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"></script>
+<script type="text/javascript">
+function abs(val) { return val < 0 ? -val : val }
+$(function(){
+  //generate filter rows
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+    var head = $("thead", tbl)
+    var filters = $("<tr></tr>")
+    var hasAny = false
+    $("tr:first th", head).each(function(colIdx, col) {
+      col = $(col)
+      var cell
+      var id = "t" + tblIdx + "r" + colIdx
+      if (col.hasClass("col_name")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_name' title='Regular expression for name filtering (&quot;resize.*640x480&quot; - resize tests on VGA resolution)'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_rel")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_rel' title='Filter out lines with a x-factor of acceleration less than Nx'></input></th>")
+        hasAny = true
+      }
+      else if (col.hasClass("col_cr")){
+        cell = $("<th><input id='" + id + "' name='" + id + "' type='text' style='width:100%' class='filter_col_cr' title='Filter out lines with a percentage of acceleration less than N%'></input></th>")
+        hasAny = true
+      }
+      else
+        cell = $("<th></th>")
+      cell.appendTo(filters)
+    })
+
+   if (hasAny){
+     $(tbl).wrap("<form id='form_t" + tblIdx + "' method='get' action=''></form>")
+     $("<input it='test' type='submit' value='Apply Filters' style='margin-left:10px;'></input>")
+       .appendTo($("th:last", filters.appendTo(head)))
+   }
+  })
+
+  //get filter values
+  var vars = []
+  var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&')
+  for(var i = 0; i < hashes.length; ++i)
+  {
+     hash = hashes[i].split('=')
+     vars.push(decodeURIComponent(hash[0]))
+     vars[decodeURIComponent(hash[0])] = decodeURIComponent(hash[1]);
+  }
+
+  //set filter values
+  for(var i = 0; i < vars.length; ++i)
+     $("#" + vars[i]).val(vars[vars[i]])
+
+  //apply filters
+  $("div.tableFormatter table.tbl").each(function(tblIdx, tbl) {
+      filters = $("input:text", tbl)
+      var predicate = function(row) {return true;}
+      var empty = true
+      $.each($("input:text", tbl), function(i, flt) {
+         flt = $(flt)
+         var val = flt.val()
+         var pred = predicate;
+         if(val) {
+           empty = false
+           var colIdx = parseInt(flt.attr("id").slice(flt.attr("id").indexOf('r') + 1))
+           if(flt.hasClass("filter_col_name")) {
+              var re = new RegExp(val);
+              predicate = function(row) {
+                if (re.exec($(row.get(colIdx)).text()) == null)
+                  return false
+                return pred(row)
+          }
+           } else if(flt.hasClass("filter_col_rel")) {
+              var percent = parseFloat(val)
+              if (percent < 0) {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val >= 1 || val > 1+percent)
+                    return false
+                  return pred(row)
+            }
+              } else {
+                predicate = function(row) {
+                  var val = parseFloat($(row.get(colIdx)).text())
+                  if (!val || val < percent)
+                    return false
+                  return pred(row)
+            }
+              }
+           } else if(flt.hasClass("filter_col_cr")) {
+              var percent = parseFloat(val)
+              predicate = function(row) {
+                var val = parseFloat($(row.get(colIdx)).text())
+                if (!val || val < percent)
+                  return false
+                return pred(row)
+          }
+           }
+         }
+      });
+      if (!empty){
+         $("tbody tr", tbl).each(function (i, tbl_row) {
+            if(!predicate($("td", tbl_row)))
+               $(tbl_row).remove()
+         })
+         if($("tbody tr", tbl).length == 0) {
+           $("<tr><td colspan='"+$("thead tr:first th", tbl).length+"'>No results mathing your search criteria</td></tr>")
+             .appendTo($("tbody", tbl))
+         }
+      }
+  })
+})
+</script>
+</head>
+<body>
+<div class="tableFormatter">
+<table class="tbl">
+ <caption>video_nt_x64_ac0892f_20150317-190033.xml, video_nt_x64_e5e2a9d_20150317-192719-concurrent.xml</caption>
+ <thead>
+  <tr>
+   <th align="center" valign="top">
+    Name of Test
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>collected samples
+   </th>
+   <th align="center" valign="top">
+    Number of<br/>outliers
+   </th>
+   <th align="center" valign="top">
+    Min
+   </th>
+   <th align="center" valign="top">
+    Median
+   </th>
+   <th align="center" valign="top">
+    Geometric mean
+   </th>
+   <th align="center" valign="top">
+    Mean
+   </th>
+   <th align="center" valign="top">
+    Standard deviation
+   </th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <td>
+    OpticalFlowDual_TVL1::ImagePair::("cv/optflow/RubberWhale1.png", "cv/optflow/RubberWhale2.png")
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2853.17 ms
+   </td>
+   <td align="center">
+    2863.75 ms
+   </td>
+   <td align="center">
+    2864.94 ms
+   </td>
+   <td align="center">
+    2864.95 ms
+   </td>
+   <td align="center">
+    7.68 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowDual_TVL1::ImagePair::("cv/optflow/RubberWhale1.png", "cv/optflow/RubberWhale2.png")
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1237.61 ms
+   </td>
+   <td align="center">
+    1329.26 ms
+   </td>
+   <td align="center">
+    1392.04 ms
+   </td>
+   <td align="center">
+    1400.61 ms
+   </td>
+   <td align="center">
+    165.35 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.71 ms
+   </td>
+   <td align="center">
+    2.75 ms
+   </td>
+   <td align="center">
+    2.76 ms
+   </td>
+   <td align="center">
+    2.76 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    1.90 ms
+   </td>
+   <td align="center">
+    1.95 ms
+   </td>
+   <td align="center">
+    1.97 ms
+   </td>
+   <td align="center">
+    1.97 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    33
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+   <td align="center">
+    1.24 ms
+   </td>
+   <td align="center">
+    1.25 ms
+   </td>
+   <td align="center">
+    1.25 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.35 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+   <td align="center">
+    0.39 ms
+   </td>
+   <td align="center">
+    0.39 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.28 ms
+   </td>
+   <td align="center">
+    2.33 ms
+   </td>
+   <td align="center">
+    2.33 ms
+   </td>
+   <td align="center">
+    2.33 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.78 ms
+   </td>
+   <td align="center">
+    1.83 ms
+   </td>
+   <td align="center">
+    1.84 ms
+   </td>
+   <td align="center">
+    1.84 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.86 ms
+   </td>
+   <td align="center">
+    0.87 ms
+   </td>
+   <td align="center">
+    0.87 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.88 ms
+   </td>
+   <td align="center">
+    1.92 ms
+   </td>
+   <td align="center">
+    1.93 ms
+   </td>
+   <td align="center">
+    1.93 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    1.65 ms
+   </td>
+   <td align="center">
+    1.70 ms
+   </td>
+   <td align="center">
+    1.71 ms
+   </td>
+   <td align="center">
+    1.71 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    0.43 ms
+   </td>
+   <td align="center">
+    0.44 ms
+   </td>
+   <td align="center">
+    0.45 ms
+   </td>
+   <td align="center">
+    0.45 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.72 ms
+   </td>
+   <td align="center">
+    1.74 ms
+   </td>
+   <td align="center">
+    1.75 ms
+   </td>
+   <td align="center">
+    1.75 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.63 ms
+   </td>
+   <td align="center">
+    1.66 ms
+   </td>
+   <td align="center">
+    1.67 ms
+   </td>
+   <td align="center">
+    1.67 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.78 ms
+   </td>
+   <td align="center">
+    7.86 ms
+   </td>
+   <td align="center">
+    7.88 ms
+   </td>
+   <td align="center">
+    7.88 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.85 ms
+   </td>
+   <td align="center">
+    6.02 ms
+   </td>
+   <td align="center">
+    6.02 ms
+   </td>
+   <td align="center">
+    6.02 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    14
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.60 ms
+   </td>
+   <td align="center">
+    2.73 ms
+   </td>
+   <td align="center">
+    2.73 ms
+   </td>
+   <td align="center">
+    2.73 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.70 ms
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.81 ms
+   </td>
+   <td align="center">
+    0.82 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.44 ms
+   </td>
+   <td align="center">
+    6.47 ms
+   </td>
+   <td align="center">
+    6.52 ms
+   </td>
+   <td align="center">
+    6.52 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    11
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.24 ms
+   </td>
+   <td align="center">
+    5.39 ms
+   </td>
+   <td align="center">
+    5.43 ms
+   </td>
+   <td align="center">
+    5.43 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.36 ms
+   </td>
+   <td align="center">
+    1.39 ms
+   </td>
+   <td align="center">
+    1.39 ms
+   </td>
+   <td align="center">
+    1.39 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.39 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.03 ms
+   </td>
+   <td align="center">
+    6.12 ms
+   </td>
+   <td align="center">
+    6.14 ms
+   </td>
+   <td align="center">
+    6.14 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    5.45 ms
+   </td>
+   <td align="center">
+    5.45 ms
+   </td>
+   <td align="center">
+    5.45 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.86 ms
+   </td>
+   <td align="center">
+    0.86 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.45 ms
+   </td>
+   <td align="center">
+    5.52 ms
+   </td>
+   <td align="center">
+    5.53 ms
+   </td>
+   <td align="center">
+    5.53 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.04 ms
+   </td>
+   <td align="center">
+    5.08 ms
+   </td>
+   <td align="center">
+    5.09 ms
+   </td>
+   <td align="center">
+    5.09 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    0.50 ms
+   </td>
+   <td align="center">
+    0.51 ms
+   </td>
+   <td align="center">
+    0.51 ms
+   </td>
+   <td align="center">
+    0.51 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    10.58 ms
+   </td>
+   <td align="center">
+    10.70 ms
+   </td>
+   <td align="center">
+    10.72 ms
+   </td>
+   <td align="center">
+    10.72 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    8.16 ms
+   </td>
+   <td align="center">
+    8.25 ms
+   </td>
+   <td align="center">
+    8.25 ms
+   </td>
+   <td align="center">
+    8.25 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    3.38 ms
+   </td>
+   <td align="center">
+    3.44 ms
+   </td>
+   <td align="center">
+    3.48 ms
+   </td>
+   <td align="center">
+    3.48 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.98 ms
+   </td>
+   <td align="center">
+    1.04 ms
+   </td>
+   <td align="center">
+    1.05 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    8.66 ms
+   </td>
+   <td align="center">
+    8.82 ms
+   </td>
+   <td align="center">
+    8.84 ms
+   </td>
+   <td align="center">
+    8.84 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.48 ms
+   </td>
+   <td align="center">
+    7.58 ms
+   </td>
+   <td align="center">
+    7.56 ms
+   </td>
+   <td align="center">
+    7.56 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    1.55 ms
+   </td>
+   <td align="center">
+    1.64 ms
+   </td>
+   <td align="center">
+    1.65 ms
+   </td>
+   <td align="center">
+    1.65 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.43 ms
+   </td>
+   <td align="center">
+    0.46 ms
+   </td>
+   <td align="center">
+    0.46 ms
+   </td>
+   <td align="center">
+    0.46 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    8.30 ms
+   </td>
+   <td align="center">
+    8.39 ms
+   </td>
+   <td align="center">
+    8.43 ms
+   </td>
+   <td align="center">
+    8.43 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.51 ms
+   </td>
+   <td align="center">
+    7.67 ms
+   </td>
+   <td align="center">
+    7.68 ms
+   </td>
+   <td align="center">
+    7.68 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    1.07 ms
+   </td>
+   <td align="center">
+    1.09 ms
+   </td>
+   <td align="center">
+    1.10 ms
+   </td>
+   <td align="center">
+    1.10 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.33 ms
+   </td>
+   <td align="center">
+    0.33 ms
+   </td>
+   <td align="center">
+    0.33 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.54 ms
+   </td>
+   <td align="center">
+    7.61 ms
+   </td>
+   <td align="center">
+    7.61 ms
+   </td>
+   <td align="center">
+    7.61 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    7.25 ms
+   </td>
+   <td align="center">
+    7.34 ms
+   </td>
+   <td align="center">
+    7.39 ms
+   </td>
+   <td align="center">
+    7.39 ms
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.56 ms
+   </td>
+   <td align="center">
+    0.56 ms
+   </td>
+   <td align="center">
+    0.56 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.68 ms
+   </td>
+   <td align="center">
+    2.71 ms
+   </td>
+   <td align="center">
+    2.71 ms
+   </td>
+   <td align="center">
+    2.71 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.89 ms
+   </td>
+   <td align="center">
+    1.94 ms
+   </td>
+   <td align="center">
+    1.95 ms
+   </td>
+   <td align="center">
+    1.95 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    52
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    1.18 ms
+   </td>
+   <td align="center">
+    1.20 ms
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.36 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.27 ms
+   </td>
+   <td align="center">
+    2.32 ms
+   </td>
+   <td align="center">
+    2.34 ms
+   </td>
+   <td align="center">
+    2.34 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.78 ms
+   </td>
+   <td align="center">
+    1.81 ms
+   </td>
+   <td align="center">
+    1.84 ms
+   </td>
+   <td align="center">
+    1.84 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.84 ms
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.86 ms
+   </td>
+   <td align="center">
+    0.86 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+   <td align="center">
+    0.28 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.89 ms
+   </td>
+   <td align="center">
+    1.94 ms
+   </td>
+   <td align="center">
+    1.94 ms
+   </td>
+   <td align="center">
+    1.94 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.64 ms
+   </td>
+   <td align="center">
+    1.72 ms
+   </td>
+   <td align="center">
+    1.72 ms
+   </td>
+   <td align="center">
+    1.72 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.43 ms
+   </td>
+   <td align="center">
+    0.44 ms
+   </td>
+   <td align="center">
+    0.44 ms
+   </td>
+   <td align="center">
+    0.44 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.74 ms
+   </td>
+   <td align="center">
+    1.77 ms
+   </td>
+   <td align="center">
+    1.78 ms
+   </td>
+   <td align="center">
+    1.78 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.64 ms
+   </td>
+   <td align="center">
+    1.70 ms
+   </td>
+   <td align="center">
+    1.70 ms
+   </td>
+   <td align="center">
+    1.70 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    33
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    0.30 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.86 ms
+   </td>
+   <td align="center">
+    7.97 ms
+   </td>
+   <td align="center">
+    7.98 ms
+   </td>
+   <td align="center">
+    7.98 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.96 ms
+   </td>
+   <td align="center">
+    6.06 ms
+   </td>
+   <td align="center">
+    6.10 ms
+   </td>
+   <td align="center">
+    6.10 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.66 ms
+   </td>
+   <td align="center">
+    2.75 ms
+   </td>
+   <td align="center">
+    2.75 ms
+   </td>
+   <td align="center">
+    2.75 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.71 ms
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    0.95 ms
+   </td>
+   <td align="center">
+    0.97 ms
+   </td>
+   <td align="center">
+    0.19 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.53 ms
+   </td>
+   <td align="center">
+    6.61 ms
+   </td>
+   <td align="center">
+    6.62 ms
+   </td>
+   <td align="center">
+    6.63 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.33 ms
+   </td>
+   <td align="center">
+    5.41 ms
+   </td>
+   <td align="center">
+    5.41 ms
+   </td>
+   <td align="center">
+    5.41 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    1.36 ms
+   </td>
+   <td align="center">
+    1.39 ms
+   </td>
+   <td align="center">
+    1.41 ms
+   </td>
+   <td align="center">
+    1.41 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.42 ms
+   </td>
+   <td align="center">
+    0.45 ms
+   </td>
+   <td align="center">
+    0.45 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.14 ms
+   </td>
+   <td align="center">
+    6.16 ms
+   </td>
+   <td align="center">
+    6.17 ms
+   </td>
+   <td align="center">
+    6.17 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.43 ms
+   </td>
+   <td align="center">
+    5.59 ms
+   </td>
+   <td align="center">
+    5.61 ms
+   </td>
+   <td align="center">
+    5.61 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    0.81 ms
+   </td>
+   <td align="center">
+    0.83 ms
+   </td>
+   <td align="center">
+    0.83 ms
+   </td>
+   <td align="center">
+    0.83 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.29 ms
+   </td>
+   <td align="center">
+    0.29 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.55 ms
+   </td>
+   <td align="center">
+    5.63 ms
+   </td>
+   <td align="center">
+    5.63 ms
+   </td>
+   <td align="center">
+    5.63 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.07 ms
+   </td>
+   <td align="center">
+    5.18 ms
+   </td>
+   <td align="center">
+    5.20 ms
+   </td>
+   <td align="center">
+    5.20 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    50
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    0.49 ms
+   </td>
+   <td align="center">
+    0.50 ms
+   </td>
+   <td align="center">
+    0.50 ms
+   </td>
+   <td align="center">
+    0.50 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    10.60 ms
+   </td>
+   <td align="center">
+    10.77 ms
+   </td>
+   <td align="center">
+    10.76 ms
+   </td>
+   <td align="center">
+    10.76 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    8.43 ms
+   </td>
+   <td align="center">
+    8.66 ms
+   </td>
+   <td align="center">
+    8.70 ms
+   </td>
+   <td align="center">
+    8.70 ms
+   </td>
+   <td align="center">
+    0.20 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    3.42 ms
+   </td>
+   <td align="center">
+    3.54 ms
+   </td>
+   <td align="center">
+    3.56 ms
+   </td>
+   <td align="center">
+    3.56 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.99 ms
+   </td>
+   <td align="center">
+    1.07 ms
+   </td>
+   <td align="center">
+    1.15 ms
+   </td>
+   <td align="center">
+    1.16 ms
+   </td>
+   <td align="center">
+    0.19 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    8.63 ms
+   </td>
+   <td align="center">
+    8.70 ms
+   </td>
+   <td align="center">
+    8.72 ms
+   </td>
+   <td align="center">
+    8.72 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.52 ms
+   </td>
+   <td align="center">
+    7.59 ms
+   </td>
+   <td align="center">
+    7.63 ms
+   </td>
+   <td align="center">
+    7.63 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.60 ms
+   </td>
+   <td align="center">
+    1.62 ms
+   </td>
+   <td align="center">
+    1.63 ms
+   </td>
+   <td align="center">
+    1.63 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.46 ms
+   </td>
+   <td align="center">
+    0.62 ms
+   </td>
+   <td align="center">
+    0.62 ms
+   </td>
+   <td align="center">
+    0.63 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    8.25 ms
+   </td>
+   <td align="center">
+    8.33 ms
+   </td>
+   <td align="center">
+    8.34 ms
+   </td>
+   <td align="center">
+    8.34 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.57 ms
+   </td>
+   <td align="center">
+    7.64 ms
+   </td>
+   <td align="center">
+    7.67 ms
+   </td>
+   <td align="center">
+    7.67 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    1.04 ms
+   </td>
+   <td align="center">
+    1.07 ms
+   </td>
+   <td align="center">
+    1.08 ms
+   </td>
+   <td align="center">
+    1.08 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.48 ms
+   </td>
+   <td align="center">
+    7.59 ms
+   </td>
+   <td align="center">
+    7.57 ms
+   </td>
+   <td align="center">
+    7.57 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.11 ms
+   </td>
+   <td align="center">
+    7.32 ms
+   </td>
+   <td align="center">
+    7.38 ms
+   </td>
+   <td align="center">
+    7.38 ms
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    17
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.56 ms
+   </td>
+   <td align="center">
+    0.56 ms
+   </td>
+   <td align="center">
+    0.56 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.64 ms
+   </td>
+   <td align="center">
+    1.67 ms
+   </td>
+   <td align="center">
+    1.68 ms
+   </td>
+   <td align="center">
+    1.68 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.88 ms
+   </td>
+   <td align="center">
+    1.05 ms
+   </td>
+   <td align="center">
+    1.05 ms
+   </td>
+   <td align="center">
+    1.05 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.11 ms
+   </td>
+   <td align="center">
+    1.13 ms
+   </td>
+   <td align="center">
+    1.14 ms
+   </td>
+   <td align="center">
+    1.14 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+   <td align="center">
+    0.42 ms
+   </td>
+   <td align="center">
+    0.42 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.22 ms
+   </td>
+   <td align="center">
+    1.22 ms
+   </td>
+   <td align="center">
+    1.24 ms
+   </td>
+   <td align="center">
+    1.24 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.76 ms
+   </td>
+   <td align="center">
+    0.84 ms
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.73 ms
+   </td>
+   <td align="center">
+    0.74 ms
+   </td>
+   <td align="center">
+    0.75 ms
+   </td>
+   <td align="center">
+    0.75 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    18
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.89 ms
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.67 ms
+   </td>
+   <td align="center">
+    0.68 ms
+   </td>
+   <td align="center">
+    0.69 ms
+   </td>
+   <td align="center">
+    0.69 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.75 ms
+   </td>
+   <td align="center">
+    0.76 ms
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    0.60 ms
+   </td>
+   <td align="center">
+    0.66 ms
+   </td>
+   <td align="center">
+    0.66 ms
+   </td>
+   <td align="center">
+    0.66 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.24 ms
+   </td>
+   <td align="center">
+    4.30 ms
+   </td>
+   <td align="center">
+    4.34 ms
+   </td>
+   <td align="center">
+    4.34 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    2.41 ms
+   </td>
+   <td align="center">
+    2.80 ms
+   </td>
+   <td align="center">
+    2.98 ms
+   </td>
+   <td align="center">
+    3.11 ms
+   </td>
+   <td align="center">
+    1.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    2.60 ms
+   </td>
+   <td align="center">
+    2.65 ms
+   </td>
+   <td align="center">
+    2.68 ms
+   </td>
+   <td align="center">
+    2.68 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.72 ms
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.84 ms
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.99 ms
+   </td>
+   <td align="center">
+    3.02 ms
+   </td>
+   <td align="center">
+    3.02 ms
+   </td>
+   <td align="center">
+    3.02 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    1.96 ms
+   </td>
+   <td align="center">
+    2.04 ms
+   </td>
+   <td align="center">
+    2.09 ms
+   </td>
+   <td align="center">
+    2.10 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    53
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    1.46 ms
+   </td>
+   <td align="center">
+    1.50 ms
+   </td>
+   <td align="center">
+    1.51 ms
+   </td>
+   <td align="center">
+    1.51 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.42 ms
+   </td>
+   <td align="center">
+    0.60 ms
+   </td>
+   <td align="center">
+    0.55 ms
+   </td>
+   <td align="center">
+    0.57 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.51 ms
+   </td>
+   <td align="center">
+    2.57 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    1.88 ms
+   </td>
+   <td align="center">
+    1.97 ms
+   </td>
+   <td align="center">
+    1.98 ms
+   </td>
+   <td align="center">
+    1.99 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    64
+   </td>
+   <td align="center">
+    5
+   </td>
+   <td align="center">
+    0.89 ms
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+   <td align="center">
+    0.28 ms
+   </td>
+   <td align="center">
+    0.28 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.03 ms
+   </td>
+   <td align="center">
+    2.07 ms
+   </td>
+   <td align="center">
+    2.09 ms
+   </td>
+   <td align="center">
+    2.09 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    1.72 ms
+   </td>
+   <td align="center">
+    1.91 ms
+   </td>
+   <td align="center">
+    1.90 ms
+   </td>
+   <td align="center">
+    1.90 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    69
+   </td>
+   <td align="center">
+    5
+   </td>
+   <td align="center">
+    0.51 ms
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+   <td align="center">
+    0.19 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.58 ms
+   </td>
+   <td align="center">
+    5.70 ms
+   </td>
+   <td align="center">
+    5.71 ms
+   </td>
+   <td align="center">
+    5.72 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    3.15 ms
+   </td>
+   <td align="center">
+    3.26 ms
+   </td>
+   <td align="center">
+    3.36 ms
+   </td>
+   <td align="center">
+    3.37 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    3.51 ms
+   </td>
+   <td align="center">
+    3.59 ms
+   </td>
+   <td align="center">
+    3.63 ms
+   </td>
+   <td align="center">
+    3.63 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.94 ms
+   </td>
+   <td align="center">
+    0.99 ms
+   </td>
+   <td align="center">
+    1.02 ms
+   </td>
+   <td align="center">
+    1.02 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    3.67 ms
+   </td>
+   <td align="center">
+    3.72 ms
+   </td>
+   <td align="center">
+    3.75 ms
+   </td>
+   <td align="center">
+    3.75 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    39
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    2.51 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    54
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    1.61 ms
+   </td>
+   <td align="center">
+    1.65 ms
+   </td>
+   <td align="center">
+    1.67 ms
+   </td>
+   <td align="center">
+    1.67 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.47 ms
+   </td>
+   <td align="center">
+    0.69 ms
+   </td>
+   <td align="center">
+    0.66 ms
+   </td>
+   <td align="center">
+    0.69 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    3.28 ms
+   </td>
+   <td align="center">
+    3.36 ms
+   </td>
+   <td align="center">
+    3.38 ms
+   </td>
+   <td align="center">
+    3.38 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    2.48 ms
+   </td>
+   <td align="center">
+    2.55 ms
+   </td>
+   <td align="center">
+    2.57 ms
+   </td>
+   <td align="center">
+    2.57 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    50
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    1.18 ms
+   </td>
+   <td align="center">
+    1.20 ms
+   </td>
+   <td align="center">
+    1.22 ms
+   </td>
+   <td align="center">
+    1.22 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.54 ms
+   </td>
+   <td align="center">
+    2.57 ms
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    2.20 ms
+   </td>
+   <td align="center">
+    2.26 ms
+   </td>
+   <td align="center">
+    2.27 ms
+   </td>
+   <td align="center">
+    2.27 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    51
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    0.58 ms
+   </td>
+   <td align="center">
+    0.59 ms
+   </td>
+   <td align="center">
+    0.59 ms
+   </td>
+   <td align="center">
+    0.59 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.19 ms
+   </td>
+   <td align="center">
+    0.21 ms
+   </td>
+   <td align="center">
+    0.21 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.60 ms
+   </td>
+   <td align="center">
+    1.64 ms
+   </td>
+   <td align="center">
+    1.65 ms
+   </td>
+   <td align="center">
+    1.65 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    17
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.89 ms
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.09 ms
+   </td>
+   <td align="center">
+    1.12 ms
+   </td>
+   <td align="center">
+    1.13 ms
+   </td>
+   <td align="center">
+    1.13 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+   <td align="center">
+    0.36 ms
+   </td>
+   <td align="center">
+    0.38 ms
+   </td>
+   <td align="center">
+    0.38 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+   <td align="center">
+    1.23 ms
+   </td>
+   <td align="center">
+    1.23 ms
+   </td>
+   <td align="center">
+    1.23 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.84 ms
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.85 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.71 ms
+   </td>
+   <td align="center">
+    0.73 ms
+   </td>
+   <td align="center">
+    0.73 ms
+   </td>
+   <td align="center">
+    0.73 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+   <td align="center">
+    0.23 ms
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    17
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.90 ms
+   </td>
+   <td align="center">
+    0.94 ms
+   </td>
+   <td align="center">
+    0.94 ms
+   </td>
+   <td align="center">
+    0.94 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    20
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    0.69 ms
+   </td>
+   <td align="center">
+    0.71 ms
+   </td>
+   <td align="center">
+    0.71 ms
+   </td>
+   <td align="center">
+    0.72 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.39 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.74 ms
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.77 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.61 ms
+   </td>
+   <td align="center">
+    0.67 ms
+   </td>
+   <td align="center">
+    0.67 ms
+   </td>
+   <td align="center">
+    0.67 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.01 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+   <td align="center">
+    0.00 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    4.22 ms
+   </td>
+   <td align="center">
+    4.35 ms
+   </td>
+   <td align="center">
+    4.34 ms
+   </td>
+   <td align="center">
+    4.34 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    2.37 ms
+   </td>
+   <td align="center">
+    2.65 ms
+   </td>
+   <td align="center">
+    2.74 ms
+   </td>
+   <td align="center">
+    2.76 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    2.60 ms
+   </td>
+   <td align="center">
+    2.67 ms
+   </td>
+   <td align="center">
+    2.71 ms
+   </td>
+   <td align="center">
+    2.71 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.73 ms
+   </td>
+   <td align="center">
+    1.08 ms
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+   <td align="center">
+    1.33 ms
+   </td>
+   <td align="center">
+    0.69 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.98 ms
+   </td>
+   <td align="center">
+    3.00 ms
+   </td>
+   <td align="center">
+    3.00 ms
+   </td>
+   <td align="center">
+    3.00 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    1.94 ms
+   </td>
+   <td align="center">
+    2.03 ms
+   </td>
+   <td align="center">
+    2.05 ms
+   </td>
+   <td align="center">
+    2.05 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    36
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    1.43 ms
+   </td>
+   <td align="center">
+    1.47 ms
+   </td>
+   <td align="center">
+    1.48 ms
+   </td>
+   <td align="center">
+    1.48 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.40 ms
+   </td>
+   <td align="center">
+    0.42 ms
+   </td>
+   <td align="center">
+    0.44 ms
+   </td>
+   <td align="center">
+    0.44 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    23
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.46 ms
+   </td>
+   <td align="center">
+    2.52 ms
+   </td>
+   <td align="center">
+    2.54 ms
+   </td>
+   <td align="center">
+    2.54 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    43
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    1.87 ms
+   </td>
+   <td align="center">
+    1.91 ms
+   </td>
+   <td align="center">
+    1.93 ms
+   </td>
+   <td align="center">
+    1.93 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    0.89 ms
+   </td>
+   <td align="center">
+    0.91 ms
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.92 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+   <td align="center">
+    0.28 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    23
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.99 ms
+   </td>
+   <td align="center">
+    2.02 ms
+   </td>
+   <td align="center">
+    2.05 ms
+   </td>
+   <td align="center">
+    2.05 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    41
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    1.68 ms
+   </td>
+   <td align="center">
+    1.71 ms
+   </td>
+   <td align="center">
+    1.73 ms
+   </td>
+   <td align="center">
+    1.73 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    70
+   </td>
+   <td align="center">
+    5
+   </td>
+   <td align="center">
+    0.52 ms
+   </td>
+   <td align="center">
+    0.53 ms
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.59 ms
+   </td>
+   <td align="center">
+    5.64 ms
+   </td>
+   <td align="center">
+    5.67 ms
+   </td>
+   <td align="center">
+    5.67 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 11, false)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    3.14 ms
+   </td>
+   <td align="center">
+    3.36 ms
+   </td>
+   <td align="center">
+    3.39 ms
+   </td>
+   <td align="center">
+    3.40 ms
+   </td>
+   <td align="center">
+    0.19 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    27
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    3.48 ms
+   </td>
+   <td align="center">
+    3.56 ms
+   </td>
+   <td align="center">
+    3.59 ms
+   </td>
+   <td align="center">
+    3.59 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.93 ms
+   </td>
+   <td align="center">
+    1.00 ms
+   </td>
+   <td align="center">
+    1.04 ms
+   </td>
+   <td align="center">
+    1.05 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    3.70 ms
+   </td>
+   <td align="center">
+    3.78 ms
+   </td>
+   <td align="center">
+    3.80 ms
+   </td>
+   <td align="center">
+    3.80 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 7, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    78
+   </td>
+   <td align="center">
+    6
+   </td>
+   <td align="center">
+    1.56 ms
+   </td>
+   <td align="center">
+    1.60 ms
+   </td>
+   <td align="center">
+    1.61 ms
+   </td>
+   <td align="center">
+    1.61 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.46 ms
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.54 ms
+   </td>
+   <td align="center">
+    0.55 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    3.28 ms
+   </td>
+   <td align="center">
+    3.33 ms
+   </td>
+   <td align="center">
+    3.36 ms
+   </td>
+   <td align="center">
+    3.36 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 11, false)
+   </td>
+   <td align="center">
+    52
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    2.49 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    2.63 ms
+   </td>
+   <td align="center">
+    2.63 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    35
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    1.17 ms
+   </td>
+   <td align="center">
+    1.20 ms
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+   <td align="center">
+    1.21 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 11, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.34 ms
+   </td>
+   <td align="center">
+    0.36 ms
+   </td>
+   <td align="center">
+    0.38 ms
+   </td>
+   <td align="center">
+    0.38 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    17
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.50 ms
+   </td>
+   <td align="center">
+    2.56 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 7, false)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    2.21 ms
+   </td>
+   <td align="center">
+    2.27 ms
+   </td>
+   <td align="center">
+    2.29 ms
+   </td>
+   <td align="center">
+    2.29 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    50
+   </td>
+   <td align="center">
+    4
+   </td>
+   <td align="center">
+    0.58 ms
+   </td>
+   <td align="center">
+    0.59 ms
+   </td>
+   <td align="center">
+    0.60 ms
+   </td>
+   <td align="center">
+    0.60 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_self::Path_Idx_Cn_NPoints_WSize_Deriv::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 7, true)
+   </td>
+   <td align="center">
+    100
+   </td>
+   <td align="center">
+    8
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+   <td align="center">
+    0.20 ms
+   </td>
+   <td align="center">
+    0.20 ms
+   </td>
+   <td align="center">
+    0.03 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.83 ms
+   </td>
+   <td align="center">
+    5.94 ms
+   </td>
+   <td align="center">
+    5.96 ms
+   </td>
+   <td align="center">
+    5.96 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.42 ms
+   </td>
+   <td align="center">
+    5.49 ms
+   </td>
+   <td align="center">
+    5.54 ms
+   </td>
+   <td align="center">
+    5.54 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.36 ms
+   </td>
+   <td align="center">
+    5.45 ms
+   </td>
+   <td align="center">
+    5.47 ms
+   </td>
+   <td align="center">
+    5.48 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.19 ms
+   </td>
+   <td align="center">
+    5.29 ms
+   </td>
+   <td align="center">
+    5.31 ms
+   </td>
+   <td align="center">
+    5.31 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.08 ms
+   </td>
+   <td align="center">
+    5.12 ms
+   </td>
+   <td align="center">
+    5.15 ms
+   </td>
+   <td align="center">
+    5.15 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.15 ms
+   </td>
+   <td align="center">
+    5.29 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.88 ms
+   </td>
+   <td align="center">
+    5.01 ms
+   </td>
+   <td align="center">
+    5.02 ms
+   </td>
+   <td align="center">
+    5.02 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.05 ms
+   </td>
+   <td align="center">
+    5.11 ms
+   </td>
+   <td align="center">
+    5.14 ms
+   </td>
+   <td align="center">
+    5.14 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    15.89 ms
+   </td>
+   <td align="center">
+    16.12 ms
+   </td>
+   <td align="center">
+    16.32 ms
+   </td>
+   <td align="center">
+    16.33 ms
+   </td>
+   <td align="center">
+    0.43 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    13.71 ms
+   </td>
+   <td align="center">
+    14.18 ms
+   </td>
+   <td align="center">
+    14.16 ms
+   </td>
+   <td align="center">
+    14.16 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.35 ms
+   </td>
+   <td align="center">
+    14.61 ms
+   </td>
+   <td align="center">
+    14.69 ms
+   </td>
+   <td align="center">
+    14.69 ms
+   </td>
+   <td align="center">
+    0.26 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    13.01 ms
+   </td>
+   <td align="center">
+    13.42 ms
+   </td>
+   <td align="center">
+    13.49 ms
+   </td>
+   <td align="center">
+    13.50 ms
+   </td>
+   <td align="center">
+    0.60 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.08 ms
+   </td>
+   <td align="center">
+    14.25 ms
+   </td>
+   <td align="center">
+    14.35 ms
+   </td>
+   <td align="center">
+    14.36 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    13.32 ms
+   </td>
+   <td align="center">
+    13.54 ms
+   </td>
+   <td align="center">
+    13.62 ms
+   </td>
+   <td align="center">
+    13.62 ms
+   </td>
+   <td align="center">
+    0.30 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    13.12 ms
+   </td>
+   <td align="center">
+    13.21 ms
+   </td>
+   <td align="center">
+    13.29 ms
+   </td>
+   <td align="center">
+    13.30 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.75 ms
+   </td>
+   <td align="center">
+    15.37 ms
+   </td>
+   <td align="center">
+    15.39 ms
+   </td>
+   <td align="center">
+    15.39 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    20.42 ms
+   </td>
+   <td align="center">
+    20.60 ms
+   </td>
+   <td align="center">
+    20.63 ms
+   </td>
+   <td align="center">
+    20.63 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    18.34 ms
+   </td>
+   <td align="center">
+    18.72 ms
+   </td>
+   <td align="center">
+    18.69 ms
+   </td>
+   <td align="center">
+    18.69 ms
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    18.47 ms
+   </td>
+   <td align="center">
+    18.79 ms
+   </td>
+   <td align="center">
+    18.79 ms
+   </td>
+   <td align="center">
+    18.79 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.51 ms
+   </td>
+   <td align="center">
+    17.94 ms
+   </td>
+   <td align="center">
+    17.91 ms
+   </td>
+   <td align="center">
+    17.91 ms
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    18.22 ms
+   </td>
+   <td align="center">
+    18.40 ms
+   </td>
+   <td align="center">
+    18.44 ms
+   </td>
+   <td align="center">
+    18.44 ms
+   </td>
+   <td align="center">
+    0.19 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.57 ms
+   </td>
+   <td align="center">
+    17.92 ms
+   </td>
+   <td align="center">
+    18.06 ms
+   </td>
+   <td align="center">
+    18.07 ms
+   </td>
+   <td align="center">
+    0.44 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.33 ms
+   </td>
+   <td align="center">
+    17.40 ms
+   </td>
+   <td align="center">
+    17.43 ms
+   </td>
+   <td align="center">
+    17.43 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 1, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.15 ms
+   </td>
+   <td align="center">
+    17.32 ms
+   </td>
+   <td align="center">
+    17.38 ms
+   </td>
+   <td align="center">
+    17.38 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.10 ms
+   </td>
+   <td align="center">
+    6.19 ms
+   </td>
+   <td align="center">
+    6.27 ms
+   </td>
+   <td align="center">
+    6.27 ms
+   </td>
+   <td align="center">
+    0.18 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.35 ms
+   </td>
+   <td align="center">
+    5.65 ms
+   </td>
+   <td align="center">
+    5.60 ms
+   </td>
+   <td align="center">
+    5.61 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.44 ms
+   </td>
+   <td align="center">
+    5.52 ms
+   </td>
+   <td align="center">
+    5.59 ms
+   </td>
+   <td align="center">
+    5.59 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.30 ms
+   </td>
+   <td align="center">
+    5.48 ms
+   </td>
+   <td align="center">
+    5.47 ms
+   </td>
+   <td align="center">
+    5.47 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.22 ms
+   </td>
+   <td align="center">
+    5.29 ms
+   </td>
+   <td align="center">
+    5.31 ms
+   </td>
+   <td align="center">
+    5.31 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    5.17 ms
+   </td>
+   <td align="center">
+    5.31 ms
+   </td>
+   <td align="center">
+    5.42 ms
+   </td>
+   <td align="center">
+    5.43 ms
+   </td>
+   <td align="center">
+    0.30 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.93 ms
+   </td>
+   <td align="center">
+    4.99 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.18 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    15.49 ms
+   </td>
+   <td align="center">
+    15.68 ms
+   </td>
+   <td align="center">
+    15.67 ms
+   </td>
+   <td align="center">
+    15.67 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    13.08 ms
+   </td>
+   <td align="center">
+    13.77 ms
+   </td>
+   <td align="center">
+    13.72 ms
+   </td>
+   <td align="center">
+    13.73 ms
+   </td>
+   <td align="center">
+    0.33 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    14.00 ms
+   </td>
+   <td align="center">
+    14.17 ms
+   </td>
+   <td align="center">
+    14.27 ms
+   </td>
+   <td align="center">
+    14.27 ms
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    13.03 ms
+   </td>
+   <td align="center">
+    13.19 ms
+   </td>
+   <td align="center">
+    13.26 ms
+   </td>
+   <td align="center">
+    13.26 ms
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    13.70 ms
+   </td>
+   <td align="center">
+    13.87 ms
+   </td>
+   <td align="center">
+    14.01 ms
+   </td>
+   <td align="center">
+    14.01 ms
+   </td>
+   <td align="center">
+    0.30 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    13.23 ms
+   </td>
+   <td align="center">
+    13.49 ms
+   </td>
+   <td align="center">
+    13.47 ms
+   </td>
+   <td align="center">
+    13.47 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    13.05 ms
+   </td>
+   <td align="center">
+    13.13 ms
+   </td>
+   <td align="center">
+    13.14 ms
+   </td>
+   <td align="center">
+    13.14 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    12.72 ms
+   </td>
+   <td align="center">
+    12.82 ms
+   </td>
+   <td align="center">
+    12.86 ms
+   </td>
+   <td align="center">
+    12.86 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    20.38 ms
+   </td>
+   <td align="center">
+    20.59 ms
+   </td>
+   <td align="center">
+    20.69 ms
+   </td>
+   <td align="center">
+    20.70 ms
+   </td>
+   <td align="center">
+    0.28 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    18.29 ms
+   </td>
+   <td align="center">
+    19.07 ms
+   </td>
+   <td align="center">
+    19.55 ms
+   </td>
+   <td align="center">
+    19.59 ms
+   </td>
+   <td align="center">
+    1.39 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    18.42 ms
+   </td>
+   <td align="center">
+    18.68 ms
+   </td>
+   <td align="center">
+    18.72 ms
+   </td>
+   <td align="center">
+    18.72 ms
+   </td>
+   <td align="center">
+    0.27 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.15 ms
+   </td>
+   <td align="center">
+    17.79 ms
+   </td>
+   <td align="center">
+    17.81 ms
+   </td>
+   <td align="center">
+    17.81 ms
+   </td>
+   <td align="center">
+    0.41 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    18.22 ms
+   </td>
+   <td align="center">
+    18.35 ms
+   </td>
+   <td align="center">
+    18.37 ms
+   </td>
+   <td align="center">
+    18.38 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.52 ms
+   </td>
+   <td align="center">
+    17.81 ms
+   </td>
+   <td align="center">
+    17.90 ms
+   </td>
+   <td align="center">
+    17.90 ms
+   </td>
+   <td align="center">
+    0.30 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.31 ms
+   </td>
+   <td align="center">
+    17.60 ms
+   </td>
+   <td align="center">
+    17.63 ms
+   </td>
+   <td align="center">
+    17.64 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/720p_%02d.png", 2, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    17.16 ms
+   </td>
+   <td align="center">
+    17.42 ms
+   </td>
+   <td align="center">
+    17.49 ms
+   </td>
+   <td align="center">
+    17.49 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    2.77 ms
+   </td>
+   <td align="center">
+    2.78 ms
+   </td>
+   <td align="center">
+    2.78 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.25 ms
+   </td>
+   <td align="center">
+    2.30 ms
+   </td>
+   <td align="center">
+    2.31 ms
+   </td>
+   <td align="center">
+    2.31 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.33 ms
+   </td>
+   <td align="center">
+    2.38 ms
+   </td>
+   <td align="center">
+    2.41 ms
+   </td>
+   <td align="center">
+    2.41 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.98 ms
+   </td>
+   <td align="center">
+    2.07 ms
+   </td>
+   <td align="center">
+    2.08 ms
+   </td>
+   <td align="center">
+    2.08 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.01 ms
+   </td>
+   <td align="center">
+    2.05 ms
+   </td>
+   <td align="center">
+    2.06 ms
+   </td>
+   <td align="center">
+    2.06 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.04 ms
+   </td>
+   <td align="center">
+    2.06 ms
+   </td>
+   <td align="center">
+    2.08 ms
+   </td>
+   <td align="center">
+    2.08 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.88 ms
+   </td>
+   <td align="center">
+    1.95 ms
+   </td>
+   <td align="center">
+    1.94 ms
+   </td>
+   <td align="center">
+    1.94 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    14
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    1.78 ms
+   </td>
+   <td align="center">
+    1.91 ms
+   </td>
+   <td align="center">
+    1.91 ms
+   </td>
+   <td align="center">
+    1.91 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.11 ms
+   </td>
+   <td align="center">
+    7.25 ms
+   </td>
+   <td align="center">
+    7.31 ms
+   </td>
+   <td align="center">
+    7.31 ms
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.42 ms
+   </td>
+   <td align="center">
+    5.58 ms
+   </td>
+   <td align="center">
+    5.58 ms
+   </td>
+   <td align="center">
+    5.58 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.83 ms
+   </td>
+   <td align="center">
+    5.95 ms
+   </td>
+   <td align="center">
+    5.98 ms
+   </td>
+   <td align="center">
+    5.98 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.92 ms
+   </td>
+   <td align="center">
+    5.15 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.43 ms
+   </td>
+   <td align="center">
+    5.50 ms
+   </td>
+   <td align="center">
+    5.57 ms
+   </td>
+   <td align="center">
+    5.58 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    4.95 ms
+   </td>
+   <td align="center">
+    5.08 ms
+   </td>
+   <td align="center">
+    5.13 ms
+   </td>
+   <td align="center">
+    5.13 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.81 ms
+   </td>
+   <td align="center">
+    4.88 ms
+   </td>
+   <td align="center">
+    4.90 ms
+   </td>
+   <td align="center">
+    4.90 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.73 ms
+   </td>
+   <td align="center">
+    4.80 ms
+   </td>
+   <td align="center">
+    4.83 ms
+   </td>
+   <td align="center">
+    4.83 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    9.18 ms
+   </td>
+   <td align="center">
+    9.31 ms
+   </td>
+   <td align="center">
+    9.31 ms
+   </td>
+   <td align="center">
+    9.31 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.51 ms
+   </td>
+   <td align="center">
+    6.64 ms
+   </td>
+   <td align="center">
+    6.69 ms
+   </td>
+   <td align="center">
+    6.69 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.08 ms
+   </td>
+   <td align="center">
+    7.35 ms
+   </td>
+   <td align="center">
+    7.33 ms
+   </td>
+   <td align="center">
+    7.33 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.84 ms
+   </td>
+   <td align="center">
+    6.01 ms
+   </td>
+   <td align="center">
+    6.06 ms
+   </td>
+   <td align="center">
+    6.06 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.71 ms
+   </td>
+   <td align="center">
+    6.83 ms
+   </td>
+   <td align="center">
+    6.85 ms
+   </td>
+   <td align="center">
+    6.85 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.06 ms
+   </td>
+   <td align="center">
+    6.10 ms
+   </td>
+   <td align="center">
+    6.13 ms
+   </td>
+   <td align="center">
+    6.13 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.90 ms
+   </td>
+   <td align="center">
+    5.97 ms
+   </td>
+   <td align="center">
+    6.00 ms
+   </td>
+   <td align="center">
+    6.00 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 1, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.62 ms
+   </td>
+   <td align="center">
+    5.87 ms
+   </td>
+   <td align="center">
+    5.83 ms
+   </td>
+   <td align="center">
+    5.83 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.73 ms
+   </td>
+   <td align="center">
+    2.79 ms
+   </td>
+   <td align="center">
+    2.79 ms
+   </td>
+   <td align="center">
+    2.79 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 11)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    2.02 ms
+   </td>
+   <td align="center">
+    2.14 ms
+   </td>
+   <td align="center">
+    2.16 ms
+   </td>
+   <td align="center">
+    2.16 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.29 ms
+   </td>
+   <td align="center">
+    2.32 ms
+   </td>
+   <td align="center">
+    2.33 ms
+   </td>
+   <td align="center">
+    2.33 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.00 ms
+   </td>
+   <td align="center">
+    2.06 ms
+   </td>
+   <td align="center">
+    2.06 ms
+   </td>
+   <td align="center">
+    2.06 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.04 ms
+   </td>
+   <td align="center">
+    2.11 ms
+   </td>
+   <td align="center">
+    2.11 ms
+   </td>
+   <td align="center">
+    2.11 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 11)
+   </td>
+   <td align="center">
+    11
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.91 ms
+   </td>
+   <td align="center">
+    1.96 ms
+   </td>
+   <td align="center">
+    1.97 ms
+   </td>
+   <td align="center">
+    1.97 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.82 ms
+   </td>
+   <td align="center">
+    1.92 ms
+   </td>
+   <td align="center">
+    1.92 ms
+   </td>
+   <td align="center">
+    1.92 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 1, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    1.85 ms
+   </td>
+   <td align="center">
+    1.87 ms
+   </td>
+   <td align="center">
+    1.87 ms
+   </td>
+   <td align="center">
+    1.87 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    7.07 ms
+   </td>
+   <td align="center">
+    7.20 ms
+   </td>
+   <td align="center">
+    7.28 ms
+   </td>
+   <td align="center">
+    7.29 ms
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 11)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    5.44 ms
+   </td>
+   <td align="center">
+    5.91 ms
+   </td>
+   <td align="center">
+    5.87 ms
+   </td>
+   <td align="center">
+    5.88 ms
+   </td>
+   <td align="center">
+    0.31 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.80 ms
+   </td>
+   <td align="center">
+    5.88 ms
+   </td>
+   <td align="center">
+    5.96 ms
+   </td>
+   <td align="center">
+    5.96 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (15, 15), 7)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    4.89 ms
+   </td>
+   <td align="center">
+    5.12 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    0.23 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    11
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.38 ms
+   </td>
+   <td align="center">
+    5.46 ms
+   </td>
+   <td align="center">
+    5.53 ms
+   </td>
+   <td align="center">
+    5.53 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 11)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    4.91 ms
+   </td>
+   <td align="center">
+    5.14 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    0.16 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.71 ms
+   </td>
+   <td align="center">
+    4.82 ms
+   </td>
+   <td align="center">
+    4.84 ms
+   </td>
+   <td align="center">
+    4.85 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 3, (9, 9), 7)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    4.66 ms
+   </td>
+   <td align="center">
+    4.88 ms
+   </td>
+   <td align="center">
+    4.99 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    0.32 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    9.08 ms
+   </td>
+   <td align="center">
+    9.16 ms
+   </td>
+   <td align="center">
+    9.24 ms
+   </td>
+   <td align="center">
+    9.24 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 11)
+   </td>
+   <td align="center">
+    30
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    6.49 ms
+   </td>
+   <td align="center">
+    6.65 ms
+   </td>
+   <td align="center">
+    6.73 ms
+   </td>
+   <td align="center">
+    6.74 ms
+   </td>
+   <td align="center">
+    0.25 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.94 ms
+   </td>
+   <td align="center">
+    7.17 ms
+   </td>
+   <td align="center">
+    7.19 ms
+   </td>
+   <td align="center">
+    7.19 ms
+   </td>
+   <td align="center">
+    0.20 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (15, 15), 7)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.87 ms
+   </td>
+   <td align="center">
+    6.00 ms
+   </td>
+   <td align="center">
+    6.02 ms
+   </td>
+   <td align="center">
+    6.02 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    6.63 ms
+   </td>
+   <td align="center">
+    6.86 ms
+   </td>
+   <td align="center">
+    6.87 ms
+   </td>
+   <td align="center">
+    6.88 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 11)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.85 ms
+   </td>
+   <td align="center">
+    5.94 ms
+   </td>
+   <td align="center">
+    5.97 ms
+   </td>
+   <td align="center">
+    5.97 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.82 ms
+   </td>
+   <td align="center">
+    5.95 ms
+   </td>
+   <td align="center">
+    6.00 ms
+   </td>
+   <td align="center">
+    6.00 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_full::Path_Idx_Cn_NPoints_WSize::("cv/optflow/frames/VGA_%02d.png", 2, 4, (9, 9), 7)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.54 ms
+   </td>
+   <td align="center">
+    5.65 ms
+   </td>
+   <td align="center">
+    5.67 ms
+   </td>
+   <td align="center">
+    5.67 ms
+   </td>
+   <td align="center">
+    0.09 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    11
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.66 ms
+   </td>
+   <td align="center">
+    2.74 ms
+   </td>
+   <td align="center">
+    2.75 ms
+   </td>
+   <td align="center">
+    2.75 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    12
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.66 ms
+   </td>
+   <td align="center">
+    2.74 ms
+   </td>
+   <td align="center">
+    2.75 ms
+   </td>
+   <td align="center">
+    2.76 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.66 ms
+   </td>
+   <td align="center">
+    2.74 ms
+   </td>
+   <td align="center">
+    2.76 ms
+   </td>
+   <td align="center">
+    2.76 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.69 ms
+   </td>
+   <td align="center">
+    2.77 ms
+   </td>
+   <td align="center">
+    2.79 ms
+   </td>
+   <td align="center">
+    2.79 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.57 ms
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.51 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    2.49 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.60 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, false, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.53 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.17 ms
+   </td>
+   <td align="center">
+    5.32 ms
+   </td>
+   <td align="center">
+    5.34 ms
+   </td>
+   <td align="center">
+    5.34 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    5.23 ms
+   </td>
+   <td align="center">
+    5.34 ms
+   </td>
+   <td align="center">
+    5.37 ms
+   </td>
+   <td align="center">
+    5.38 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.26 ms
+   </td>
+   <td align="center">
+    5.40 ms
+   </td>
+   <td align="center">
+    5.42 ms
+   </td>
+   <td align="center">
+    5.42 ms
+   </td>
+   <td align="center">
+    0.15 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.26 ms
+   </td>
+   <td align="center">
+    5.33 ms
+   </td>
+   <td align="center">
+    5.37 ms
+   </td>
+   <td align="center">
+    5.37 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.89 ms
+   </td>
+   <td align="center">
+    4.95 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.90 ms
+   </td>
+   <td align="center">
+    4.97 ms
+   </td>
+   <td align="center">
+    4.97 ms
+   </td>
+   <td align="center">
+    4.97 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.86 ms
+   </td>
+   <td align="center">
+    4.93 ms
+   </td>
+   <td align="center">
+    4.94 ms
+   </td>
+   <td align="center">
+    4.94 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 11, true, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.89 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    5.01 ms
+   </td>
+   <td align="center">
+    5.02 ms
+   </td>
+   <td align="center">
+    0.11 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.64 ms
+   </td>
+   <td align="center">
+    2.70 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    38
+   </td>
+   <td align="center">
+    3
+   </td>
+   <td align="center">
+    2.60 ms
+   </td>
+   <td align="center">
+    2.71 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    2.72 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.55 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    0.04 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.67 ms
+   </td>
+   <td align="center">
+    2.68 ms
+   </td>
+   <td align="center">
+    2.68 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.55 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    2.58 ms
+   </td>
+   <td align="center">
+    0.02 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    2.54 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    2.62 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.55 ms
+   </td>
+   <td align="center">
+    2.59 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    0.05 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, false, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    15
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    2.53 ms
+   </td>
+   <td align="center">
+    2.60 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    2.61 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.09 ms
+   </td>
+   <td align="center">
+    5.15 ms
+   </td>
+   <td align="center">
+    5.17 ms
+   </td>
+   <td align="center">
+    5.17 ms
+   </td>
+   <td align="center">
+    0.07 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_DEFAULT, false)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.07 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    5.17 ms
+   </td>
+   <td align="center">
+    5.17 ms
+   </td>
+   <td align="center">
+    0.08 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    5.02 ms
+   </td>
+   <td align="center">
+    5.11 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    5.16 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_DEFAULT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    5.08 ms
+   </td>
+   <td align="center">
+    5.24 ms
+   </td>
+   <td align="center">
+    5.23 ms
+   </td>
+   <td align="center">
+    5.23 ms
+   </td>
+   <td align="center">
+    0.10 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    4.83 ms
+   </td>
+   <td align="center">
+    4.93 ms
+   </td>
+   <td align="center">
+    4.96 ms
+   </td>
+   <td align="center">
+    4.96 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_TRANSPARENT, false)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    4.88 ms
+   </td>
+   <td align="center">
+    4.96 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    5.00 ms
+   </td>
+   <td align="center">
+    0.12 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    4.86 ms
+   </td>
+   <td align="center">
+    4.90 ms
+   </td>
+   <td align="center">
+    4.92 ms
+   </td>
+   <td align="center">
+    4.92 ms
+   </td>
+   <td align="center">
+    0.06 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    OpticalFlowPyrLK_pyr::Path_Win_Deriv_Border_Reuse::("cv/optflow/frames/720p_01.png", 7, true, BORDER_TRANSPARENT, true)
+   </td>
+   <td align="center">
+    25
+   </td>
+   <td align="center">
+    2
+   </td>
+   <td align="center">
+    4.83 ms
+   </td>
+   <td align="center">
+    4.98 ms
+   </td>
+   <td align="center">
+    5.02 ms
+   </td>
+   <td align="center">
+    5.02 ms
+   </td>
+   <td align="center">
+    0.13 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_AFFINE)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    16.18 ms
+   </td>
+   <td align="center">
+    16.46 ms
+   </td>
+   <td align="center">
+    16.49 ms
+   </td>
+   <td align="center">
+    16.49 ms
+   </td>
+   <td align="center">
+    0.24 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_AFFINE)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    16.37 ms
+   </td>
+   <td align="center">
+    16.56 ms
+   </td>
+   <td align="center">
+    16.57 ms
+   </td>
+   <td align="center">
+    16.57 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_EUCLIDEAN)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    12.52 ms
+   </td>
+   <td align="center">
+    12.67 ms
+   </td>
+   <td align="center">
+    12.74 ms
+   </td>
+   <td align="center">
+    12.74 ms
+   </td>
+   <td align="center">
+    0.17 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_EUCLIDEAN)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    12.28 ms
+   </td>
+   <td align="center">
+    12.67 ms
+   </td>
+   <td align="center">
+    12.64 ms
+   </td>
+   <td align="center">
+    12.64 ms
+   </td>
+   <td align="center">
+    0.22 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_HOMOGRAPHY)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    30.51 ms
+   </td>
+   <td align="center">
+    30.87 ms
+   </td>
+   <td align="center">
+    30.93 ms
+   </td>
+   <td align="center">
+    30.94 ms
+   </td>
+   <td align="center">
+    0.37 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_HOMOGRAPHY)
+   </td>
+   <td align="center">
+    10
+   </td>
+   <td align="center">
+    0
+   </td>
+   <td align="center">
+    31.15 ms
+   </td>
+   <td align="center">
+    31.96 ms
+   </td>
+   <td align="center">
+    31.95 ms
+   </td>
+   <td align="center">
+    31.95 ms
+   </td>
+   <td align="center">
+    0.61 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_TRANSLATION)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    8.89 ms
+   </td>
+   <td align="center">
+    9.08 ms
+   </td>
+   <td align="center">
+    9.14 ms
+   </td>
+   <td align="center">
+    9.14 ms
+   </td>
+   <td align="center">
+    0.23 ms
+   </td>
+  </tr>
+  <tr>
+   <td>
+    findTransformECC::TransformationType::(MOTION_TRANSLATION)
+   </td>
+   <td align="center">
+    13
+   </td>
+   <td align="center">
+    1
+   </td>
+   <td align="center">
+    8.84 ms
+   </td>
+   <td align="center">
+    9.11 ms
+   </td>
+   <td align="center">
+    9.12 ms
+   </td>
+   <td align="center">
+    9.12 ms
+   </td>
+   <td align="center">
+    0.14 ms
+   </td>
+  </tr>
+ </tbody>
+</table>
+</div>
+</body>
+</html>

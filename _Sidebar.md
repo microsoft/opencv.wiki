@@ -2,3 +2,4 @@
 * [Tests](https://github.com/MSOpenTech/opencv/wiki/Tests)
  * [Accuracy](https://github.com/MSOpenTech/opencv/wiki/Accuracy)
  * [Performance](https://github.com/MSOpenTech/opencv/wiki/Performance)
+ * [Script](https://github.com/MSOpenTech/opencv/wiki/Test-script-update)

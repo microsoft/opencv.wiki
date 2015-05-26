@@ -12,9 +12,9 @@ All links open as html pages within your browser.
 
 ### Summaries (2015-05-26)
 
-* [calib3](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/calib3-summary.html)
+* [calib3d](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/calib-summary.html)
 * [core](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/core-summary.html)
-* [features](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/features-summary.html)
+* [features](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/features2d-summary.html)
 * [imgproc](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/imgproc-summary.html)
 * [photo](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/photo-summary.html)
 * [stitching](http://rawgit.com/wiki/MSOpenTech/opencv/test/performance/test-concurrent/54b792f2a4f11b3e031b60370a77f162ff45cced/stitching-summary.html)

@@ -1,3 +1,3 @@
-**Based on [test-contrib](https://github.com/MSOpenTech/opencv/tree/test-contrib), [commit](https://github.com/MSOpenTech/opencv/commit/1b930bb6b8fa4ffed5b347d8488de895cb60dea7)**
+**Based on [test-contrib](https://github.com/MSOpenTech/opencv/tree/test-contrib), [commit](https://github.com/MSOpenTech/opencv/commit/82f54da8af3f15a855ef521f862c4fb8bd688c79)**
 
 [Excel version](https://raw.githubusercontent.com/wiki/MSOpenTech/opencv/test/accuracyTestResults.xlsx)

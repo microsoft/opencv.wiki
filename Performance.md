@@ -3,7 +3,7 @@
 All links open as html pages within your browser.
 
 - Branch: [test-contrib](https://github.com/MSOpenTech/opencv/tree/test-contrib) <br/>
-- Commit: [54b792f2a4f11b3e031b60370a77f162ff45cced](https://github.com/MSOpenTech/opencv/commit/54b792f2a4f11b3e031b60370a77f162ff45cced)<br/>
+- Commit: [82f54da8af3f15a855ef521f862c4fb8bd688c79](https://github.com/MSOpenTech/opencv/commit/82f54da8af3f15a855ef521f862c4fb8bd688c79)<br/>
 - Configuration: 
  - platform: **Windows Store**
  - version: **8.1**

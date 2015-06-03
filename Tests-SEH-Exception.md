@@ -6,8 +6,7 @@
 6. Open solution from bin\WS\8.1\x64 set "Release" and build it (or opencv_test_photo project only)
 7. Run opencv_test_photo.exe
 
-**Result**: ```unknown file: error: SEH exception with code 0xc0000005 thrown in the test body``` is shown for these tests in console:
-
+**Result**: ```unknown file: error: SEH exception with code 0xc0000005 thrown in the test body``` is shown for the following tests in console:
 ```
 Photo_MergeMertens.regression
 Photo_MergeDebevec.regression
@@ -15,7 +14,7 @@ Photo_MergeRobertson.regression
 Photo_CalibrateDebevec.regression
 Photo_CalibrateRobertson.regressionother
 ```
-tests pass.
+All other tests pass.
 
 <br/>
 ```ts.cpp``` contains the following code (and debugging shows that it is executed):

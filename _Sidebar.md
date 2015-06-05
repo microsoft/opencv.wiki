@@ -4,3 +4,4 @@
  * [Performance](https://github.com/MSOpenTech/opencv/wiki/Performance)
  * [Script](https://github.com/MSOpenTech/opencv/wiki/Test-script-update)
  * [SEH Exceptions](https://github.com/MSOpenTech/opencv/wiki/Tests-SEH-Exception)
+ * [SEH Exceptions: options](https://github.com/MSOpenTech/opencv/wiki/WinRT-Approaches-comparison)

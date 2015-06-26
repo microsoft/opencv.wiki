@@ -1,6 +1,6 @@
 | Name | Contact | Purpose | Action items |
 |---|---|---|---| 
-| master | mkostin | Default branch with Appveyor CI badge added on top ||
+| master | mkostin | Default branch with [Appveyor CI](https://ci.appveyor.com/projects) badge added on top ||
 | test-attach | EvgenyAgafonchikov | TODO | update readme |   
 | highgui_contrib | mkostin | highgui contribution branch with all changes aggregated in a single commit, pending [PR#4155](https://github.com/Itseez/opencv/pull/4155) merge. | |   
 | highgui_winrt_latest | mkostin | Holds work on highgui module support with complete log of commits. | |   

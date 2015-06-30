@@ -4,9 +4,9 @@
 | test-attach | EvgenyAgafonchikov | contains changes to make test runs available on WinRT ARM devices. Builds on WP 8.0,8,1; WS 8.0,8.1; Fails to run tests on WP 8.0 |  |   
 | highgui_contrib | mkostin | highgui contribution branch with all changes aggregated in a single commit, pending [PR#4155](https://github.com/Itseez/opencv/pull/4155) merge. | |   
 | highgui_winrt_latest | mkostin | Holds work on highgui module support with complete log of commits. | Implement keyboard/mouse events tracking, buttons (prototype is already there)|   
-| vs2015-samples | EvgenyAgafonchikov | contains samples for VS2015RC + required pregenerated projects. Look [there](https://github.com/MSOpenTech/opencv/tree/samples-vs2015#vs2015-samples-branch) for more details |  |   
+| vs2015-samples | EvgenyAgafonchikov | contains samples for VS2015RC + required pregenerated projects. Look [there](https://github.com/MSOpenTech/opencv/tree/vs2015-samples#vs2015-samples-branch) for more details | Need to be rebased and projects need to be regenerated as there were WinRT-related updates since the last branch update | 
 | test-contrib | EvgenyAgafonchikov | Branch for test support contribution; based on test branch | |   
-| test-vs2015 | EvgenyAgafonchikov | Branch contains pregenerated VS2015RC projects for libraries and tests to make OCV available on Win10 + VS2015RC while there is no official support by CMake | |   
+| test-vs2015 | EvgenyAgafonchikov | Branch contains pregenerated VS2015RC projects for libraries and tests to make OCV available on Win10 + VS2015RC while there is no official support by CMake | Need to be rebased and projects need to be regenerated as there were WinRT-related updates since the last branch update |   
 | contrib-enable | mkostin | Work to enable ```contrib``` module for WinRT, WIP. | |   
 | videoio-old-sample | mkostin | Legacy version of Videoio sample. Left for reference. Contains a few bits that have not yet made it to OCV main repo (pending highgui [PR#4155](https://github.com/Itseez/opencv/pull/4155) merge). | |   
 | videoio-camera-fix | mkostin | Attempts to fix issue with video failing to be displayed with [VideoCaptureXAML](https://github.com/MSOpenTech/opencv/tree/master/samples/winrt_universal/VideoCaptureXAML) sample | |   

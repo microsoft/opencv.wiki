@@ -2,7 +2,7 @@
 |---|---|---|---| 
 | master | mkostin | Default branch with [Appveyor CI](https://ci.appveyor.com/projects) badge added on top ||
 | test-attach | EvgenyAgafonchikov | contains changes to make test runs available on WinRT ARM devices. Builds on WP 8.0,8,1; WS 8.0,8.1; Fails to run tests on WP 8.0 |  | 
-| highgui | mkostin | Highgui module applied ti videoio UAP sample. The goal is to substitute videoio UX related API with highgui API | Remove videoio UX API and use highgui instead |   
+| highgui | mkostin | Highgui module applied to videoio UAP sample. The goal is to substitute videoio UX related API with highgui API | Remove videoio UX API and use highgui instead |   
 | vs2015-samples | EvgenyAgafonchikov | contains samples for VS2015RC + required pregenerated projects. Look [there](https://github.com/MSOpenTech/opencv/tree/vs2015-samples#vs2015-samples-branch) for more details | Need to be rebased and projects need to be regenerated as there were WinRT-related updates since the last branch update | 
 | test-contrib | EvgenyAgafonchikov | Branch for test support contribution; based on test branch | |   
 | test-vs2015 | EvgenyAgafonchikov | Branch contains pregenerated VS2015RC projects for libraries and tests to make OCV available on Win10 + VS2015RC while there is no official support by CMake | Need to be rebased and projects need to be regenerated as there were WinRT-related updates since the last branch update |   

@@ -1,8 +1,7 @@
 | Name | Contact | Purpose | Action items |
 |---|---|---|---| 
 | master | mkostin | Default branch with [Appveyor CI](https://ci.appveyor.com/projects) badge added on top ||
-| test-attach | EvgenyAgafonchikov | contains changes to make test runs available on WinRT ARM devices. Builds on WP 8.0,8,1; WS 8.0,8.1; Fails to run tests on WP 8.0 |  |   
-| highgui_contrib | mkostin | highgui contribution branch with all changes aggregated in a single commit, pending [PR#4155](https://github.com/Itseez/opencv/pull/4155) merge. | |   
+| test-attach | EvgenyAgafonchikov | contains changes to make test runs available on WinRT ARM devices. Builds on WP 8.0,8,1; WS 8.0,8.1; Fails to run tests on WP 8.0 |  | 
 | highgui_winrt_latest | mkostin | Holds work on highgui module support with complete log of commits. | Implement keyboard/mouse events tracking, buttons (prototype is already there)|   
 | vs2015-samples | EvgenyAgafonchikov | contains samples for VS2015RC + required pregenerated projects. Look [there](https://github.com/MSOpenTech/opencv/tree/vs2015-samples#vs2015-samples-branch) for more details | Need to be rebased and projects need to be regenerated as there were WinRT-related updates since the last branch update | 
 | test-contrib | EvgenyAgafonchikov | Branch for test support contribution; based on test branch | |   
